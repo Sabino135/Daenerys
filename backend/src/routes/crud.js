@@ -75,14 +75,21 @@ function crudRouter({ tabla, select = '*', updatable, searchFields = ['name'] })
 
   router.delete('/:id', async (req, res) => {
     try {
-      const { data, error } = await supabase.from(tabla).update({ active: false }).eq('id', req.params.id).select('id').single();
+      // Borrado real. Si la fila tiene historial asociado (FK 23503),
+      // se desactiva lógicamente para no romper ventas/pedidos pasados.
+      const { data, error } = await supabase.from(tabla).delete().eq('id', req.params.id).select('id');
       if (error) {
-        if (error.code === 'PGRST116' || /0 rows/i.test(error.message || '')) {
-          return res.status(404).json({ error: 'Registro no encontrado' });
+        if (error.code === '23503') {
+          const fb = await supabase.from(tabla).update({ active: false }).eq('id', req.params.id).select('id').single();
+          if (fb.error) throw fb.error;
+          return res.json({ ok: true, id: fb.data.id, deactivated: true });
         }
         throw error;
       }
-      res.json({ ok: true, id: data.id });
+      if (!data || data.length === 0) {
+        return res.status(404).json({ error: 'Registro no encontrado' });
+      }
+      res.json({ ok: true, id: data[0].id });
     } catch (err) {
       console.error(`[crud:${tabla}] DELETE`, err);
       res.status(500).json({ error: 'Error al eliminar registro' });

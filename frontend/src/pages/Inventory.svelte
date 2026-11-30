@@ -77,8 +77,9 @@
   }
 
   async function delRecipe(id) {
-    await api(`/inventory/recipes/${id}`, { method: 'DELETE' });
-    load();
+    if (!confirm('¿Eliminar esta receta?')) return;
+    try { await api(`/inventory/recipes/${id}`, { method: 'DELETE' }); load(); }
+    catch (e) { error = e.message; }
   }
 
   onMount(load);

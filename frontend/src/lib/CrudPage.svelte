@@ -18,6 +18,7 @@
   let form = {};
   let saving = false;
   let uploading = false;
+  let notice = '';
   let optionCache = {};
   let fieldsR = fields;
 
@@ -109,9 +110,20 @@
   }
 
   async function remove(row) {
-    if (!confirm(`¿Eliminar "${row.name || row.description || row.id}"?`)) return;
-    try { await api(`${endpoint}/${row.id}`, { method: 'DELETE' }); await load(); }
-    catch (e) { error = e.message; }
+    const label = row.name || row.description || row.id;
+    if (!confirm(`¿Eliminar "${label}"?`)) return;
+    error = ''; notice = '';
+    try {
+      const r = await api(`${endpoint}/${row.id}`, { method: 'DELETE' });
+      if (r?.deactivated) {
+        // Tenía historial asociado: se conservó desactivado.
+        rows = rows.map(x => x.id === row.id ? { ...x, active: false } : x);
+        notice = `"${label}" tiene registros asociados; se marcó como inactivo en lugar de borrarse.`;
+      } else {
+        rows = rows.filter(x => x.id !== row.id);
+        notice = `"${label}" eliminado.`;
+      }
+    } catch (e) { error = e.message; }
   }
 
   onMount(async () => {
@@ -132,6 +144,7 @@
 </div>
 
 {#if error}<div class="error-msg card">{error}</div>{/if}
+{#if notice}<div class="card muted">{notice}</div>{/if}
 
 {#if showForm}
   <div class="card">

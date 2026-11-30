@@ -79,12 +79,16 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/delivery-zones/:id — desactivación lógica
+// DELETE /api/delivery-zones/:id — borrado real (las zonas no están
+// referenciadas por pedidos; el historial guarda la tarifa, no el id)
 router.delete('/:id', async (req, res) => {
   try {
-    const { error } = await supabase
-      .from('delivery_zones').update({ active: false }).eq('id', req.params.id);
+    const { data, error } = await supabase
+      .from('delivery_zones').delete().eq('id', req.params.id).select('id');
     if (error) throw error;
+    if (!data || data.length === 0) {
+      return res.status(404).json({ error: 'Zona no encontrada' });
+    }
     res.json({ ok: true });
   } catch (err) {
     console.error('[delivery-zones DELETE]', err);
