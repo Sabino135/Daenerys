@@ -459,9 +459,31 @@ alter table payment_methods enable row level security;
 -- Productos destacados en la tienda online
 alter table products add column if not exists featured boolean not null default false;
 
--- Supabase Storage: imágenes de productos y comprobantes.
--- - product-images: lectura pública; escritura para usuarios autenticados.
--- - payment-proofs: lectura pública; escritura para autenticados e invitados.
+-- Helpers de rol para políticas de Storage (security definer evita
+-- recursión de RLS sobre public.users)
+create or replace function public.jwt_is_admin()
+returns boolean
+language sql stable security definer set search_path = public as
+$$ select exists (
+     select 1 from public.users
+     where id = auth.uid() and role = 'admin' and coalesce(active, true)
+   ) $$;
+
+create or replace function public.jwt_is_staff()
+returns boolean
+language sql stable security definer set search_path = public as
+$$ select exists (
+     select 1 from public.users
+     where id = auth.uid()
+       and role in ('admin', 'cajero', 'inventario')
+       and coalesce(active, true)
+   ) $$;
+
+-- Supabase Storage: imágenes de productos, assets de tienda y comprobantes.
+-- - product-images: lectura pública; escritura solo staff.
+-- - store-assets: lectura pública; escritura solo admin (logo/portada/banners).
+-- - payment-proofs: lectura pública; INSERT de invitados (comprobantes);
+--   UPDATE/DELETE solo staff.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values
   ('product-images', 'product-images', true, 5242880,
@@ -470,27 +492,43 @@ values
    array['image/png','image/jpeg','image/webp','image/heic','application/pdf'])
 on conflict (id) do nothing;
 
+drop policy if exists "assets public read" on storage.objects;
 drop policy if exists "product-images staff insert" on storage.objects;
 drop policy if exists "product-images staff update" on storage.objects;
 drop policy if exists "product-images staff delete" on storage.objects;
 drop policy if exists "payment-proofs anyone insert" on storage.objects;
+drop policy if exists "payment-proofs staff update" on storage.objects;
+drop policy if exists "payment-proofs staff delete" on storage.objects;
+
+create policy "assets public read" on storage.objects
+  for select to public
+  using (bucket_id in ('product-images','store-assets','payment-proofs'));
 
 create policy "product-images staff insert" on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'product-images');
+  with check (bucket_id = 'product-images' and public.jwt_is_staff());
 
 create policy "product-images staff update" on storage.objects
   for update to authenticated
-  using (bucket_id = 'product-images')
-  with check (bucket_id = 'product-images');
+  using (bucket_id = 'product-images' and public.jwt_is_staff())
+  with check (bucket_id = 'product-images' and public.jwt_is_staff());
 
 create policy "product-images staff delete" on storage.objects
   for delete to authenticated
-  using (bucket_id = 'product-images');
+  using (bucket_id = 'product-images' and public.jwt_is_staff());
 
 create policy "payment-proofs anyone insert" on storage.objects
   for insert to anon, authenticated
   with check (bucket_id = 'payment-proofs');
+
+create policy "payment-proofs staff update" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'payment-proofs' and public.jwt_is_staff())
+  with check (bucket_id = 'payment-proofs' and public.jwt_is_staff());
+
+create policy "payment-proofs staff delete" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'payment-proofs' and public.jwt_is_staff());
 
 -- Estado de pago "en revisión" (comprobante de transferencia adjuntado)
 do $$
@@ -598,19 +636,22 @@ values
    array['image/png','image/jpeg','image/webp','image/gif','image/svg+xml'])
 on conflict (id) do nothing;
 
+drop policy if exists "store-assets admin insert" on storage.objects;
+drop policy if exists "store-assets admin update" on storage.objects;
+drop policy if exists "store-assets admin delete" on storage.objects;
 drop policy if exists "store-assets staff insert" on storage.objects;
 drop policy if exists "store-assets staff update" on storage.objects;
 drop policy if exists "store-assets staff delete" on storage.objects;
 
-create policy "store-assets staff insert" on storage.objects
+create policy "store-assets admin insert" on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'store-assets');
+  with check (bucket_id = 'store-assets' and public.jwt_is_admin());
 
-create policy "store-assets staff update" on storage.objects
+create policy "store-assets admin update" on storage.objects
   for update to authenticated
-  using (bucket_id = 'store-assets')
-  with check (bucket_id = 'store-assets');
+  using (bucket_id = 'store-assets' and public.jwt_is_admin())
+  with check (bucket_id = 'store-assets' and public.jwt_is_admin());
 
-create policy "store-assets staff delete" on storage.objects
+create policy "store-assets admin delete" on storage.objects
   for delete to authenticated
-  using (bucket_id = 'store-assets');
+  using (bucket_id = 'store-assets' and public.jwt_is_admin());
