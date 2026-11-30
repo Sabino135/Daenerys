@@ -69,6 +69,10 @@
   $: isLogin = current === '/login' || current === '/';
   $: loggedIn = !!$user;
   $: role = $user?.role || 'cajero';
+  // Secciones exclusivas del administrador: aunque un empleado escriba la
+  // URL a mano, no puede ver ni intentar modificar la configuración.
+  const ADMIN_ONLY = ['/settings', '/users'];
+  $: forbiddenRoute = !!$user && ADMIN_ONLY.includes(current) && role !== 'admin';
   $: visibleNav = NAV.filter(n => !n.roles || n.roles.includes(role));
 
   let alertCount = 0;
@@ -152,7 +156,11 @@
         </div>
       </header>
       <main class="main">
-        <svelte:component this={Page} />
+        {#if forbiddenRoute}
+          <div class="card"><p class="muted">No tienes permisos para ver esta sección. Solo el administrador puede acceder.</p></div>
+        {:else}
+          <svelte:component this={Page} />
+        {/if}
       </main>
       <Footer />
     </div>

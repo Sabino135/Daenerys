@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { api, fmtMoney, fmtDate } from '../lib/api';
   import { supabase } from './supabase';
+  import { user } from './store';
 
   export let endpoint;          // ej: '/products'
   export let title;
@@ -21,6 +22,9 @@
   let notice = '';
   let optionCache = {};
   let fieldsR = fields;
+  // Solo el administrador puede subir imágenes (las políticas RLS de
+  // Storage también lo exigen; aquí se oculta el control por UX).
+  $: canUploadImages = $user?.role === 'admin';
 
   // Sube la imagen seleccionada al bucket público de Supabase Storage y
   // devuelve la URL pública. El bucket se elige según el campo.
@@ -164,9 +168,13 @@
             <textarea id="f-{f.name}" bind:value={form[f.name]} rows="2"></textarea>
           {:else if f.type === 'image'}
             {#if form[f.name]}<img src={form[f.name]} alt="" style="max-height:70px;border-radius:8px;margin-bottom:6px;display:block" />{/if}
-            <input id="f-{f.name}" type="file" accept="image/*"
-              on:change={(e) => form[`_file_${f.name}`] = e.target.files?.[0] || null} />
-            <small class="muted">{form[`_file_${f.name}`] ? form[`_file_${f.name}`].name : 'Vacío = conservar imagen actual'}</small>
+            {#if canUploadImages}
+              <input id="f-{f.name}" type="file" accept="image/*"
+                on:change={(e) => form[`_file_${f.name}`] = e.target.files?.[0] || null} />
+              <small class="muted">{form[`_file_${f.name}`] ? form[`_file_${f.name}`].name : 'Vacío = conservar imagen actual'}</small>
+            {:else}
+              <small class="muted">Solo el administrador puede cambiar imágenes.</small>
+            {/if}
           {:else if f.type === 'checkbox'}
             <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
               <input type="checkbox" bind:checked={form[f.name]} style="width:auto;margin:0" /> {f.label}

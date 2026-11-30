@@ -64,18 +64,18 @@ create policy "assets public read" on storage.objects
   for select to public
   using (bucket_id in ('product-images','store-assets','payment-proofs'));
 
--- product-images: solo staff escribe (admin edita productos;
--- inventario/cajero pueden adjuntar comprobantes de gastos, etc.)
+-- product-images: solo admin escribe (fotos de productos y assets
+-- de tienda; cajero/inventario no cargan imágenes)
 create policy "product-images staff insert" on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'product-images' and public.jwt_is_staff());
+  with check (bucket_id = 'product-images' and public.jwt_is_admin());
 create policy "product-images staff update" on storage.objects
   for update to authenticated
-  using (bucket_id = 'product-images' and public.jwt_is_staff())
-  with check (bucket_id = 'product-images' and public.jwt_is_staff());
+  using (bucket_id = 'product-images' and public.jwt_is_admin())
+  with check (bucket_id = 'product-images' and public.jwt_is_admin());
 create policy "product-images staff delete" on storage.objects
   for delete to authenticated
-  using (bucket_id = 'product-images' and public.jwt_is_staff());
+  using (bucket_id = 'product-images' and public.jwt_is_admin());
 
 -- store-assets (logo, portada, banners): solo administrador
 create policy "store-assets admin insert" on storage.objects

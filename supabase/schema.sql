@@ -480,7 +480,7 @@ $$ select exists (
    ) $$;
 
 -- Supabase Storage: imágenes de productos, assets de tienda y comprobantes.
--- - product-images: lectura pública; escritura solo staff.
+-- - product-images: lectura pública; escritura solo admin.
 -- - store-assets: lectura pública; escritura solo admin (logo/portada/banners).
 -- - payment-proofs: lectura pública; INSERT de invitados (comprobantes);
 --   UPDATE/DELETE solo staff.
@@ -506,16 +506,16 @@ create policy "assets public read" on storage.objects
 
 create policy "product-images staff insert" on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'product-images' and public.jwt_is_staff());
+  with check (bucket_id = 'product-images' and public.jwt_is_admin());
 
 create policy "product-images staff update" on storage.objects
   for update to authenticated
-  using (bucket_id = 'product-images' and public.jwt_is_staff())
-  with check (bucket_id = 'product-images' and public.jwt_is_staff());
+  using (bucket_id = 'product-images' and public.jwt_is_admin())
+  with check (bucket_id = 'product-images' and public.jwt_is_admin());
 
 create policy "product-images staff delete" on storage.objects
   for delete to authenticated
-  using (bucket_id = 'product-images' and public.jwt_is_staff());
+  using (bucket_id = 'product-images' and public.jwt_is_admin());
 
 create policy "payment-proofs anyone insert" on storage.objects
   for insert to anon, authenticated
