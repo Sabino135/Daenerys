@@ -38,6 +38,11 @@
   let checkResult = null;
   let checkingLoc = false;
 
+  // ubicación actual del dispositivo + dirección legible
+  let myPos = null;          // {lat, lng, accuracy}
+  let myAddress = '';
+  let geoCache = null;       // {point:[lat,lng], at} última geocodificación
+
   // seguimiento y eventos de entrada/salida
   let events = [];
   let eventsLoading = false;
@@ -284,6 +289,33 @@
     catch (e) { error = e.message; }
   }
 
+  // Geocodificación inversa (OpenStreetMap/Nominatim) para mostrar la
+  // dirección actual del dispositivo. Se limita a 1 consulta por minuto
+  // o cuando el dispositivo se mueve más de 150 m.
+  async function reverseGeocode(lat, lng) {
+    try {
+      const r = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&accept-language=es`
+      );
+      if (!r.ok) return;
+      const j = await r.json();
+      const a = j.address || {};
+      myAddress = [a.road || a.pedestrian || a.neighbourhood, a.suburb || a.village || a.town || a.city || a.municipality, a.state]
+        .filter(Boolean).join(', ') || j.display_name || '';
+    } catch { /* sin conexión al servicio de geocodificación */ }
+  }
+
+  function updateMyAddress(lat, lng, accuracy) {
+    myPos = { lat, lng, accuracy };
+    const now = Date.now();
+    const moved = !geoCache || distanceM(geoCache.point, [lat, lng]) > 150;
+    const stale = !geoCache || now - geoCache.at > 60000;
+    if (moved || stale) {
+      geoCache = { point: [lat, lng], at: now };
+      reverseGeocode(lat, lng);
+    }
+  }
+
   function updateMeMarker(lat, lng) {
     if (!map) return;
     if (meMarker) {
@@ -312,6 +344,7 @@
     const lat = position.coords.latitude;
     const lng = position.coords.longitude;
     updateMeMarker(lat, lng);
+    updateMyAddress(lat, lng, position.coords.accuracy);
 
     const now = Date.now();
     const point = [lat, lng];
@@ -376,6 +409,7 @@
         navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 10000 }));
       const lat = pos.coords.latitude, lng = pos.coords.longitude;
       updateMeMarker(lat, lng);
+      updateMyAddress(lat, lng, pos.coords.accuracy);
       meMarker?.openTooltip();
       await trackPosition(lat, lng, pos.coords.accuracy);
       lastTrackAt = Date.now();
@@ -450,6 +484,15 @@
 
 {#if notice}<div class="card muted">{notice}</div>{/if}
 {#if error}<div class="error-msg card">{error}</div>{/if}
+{#if myPos}
+  <div class="card">
+    <strong>Ubicación actual del dispositivo</strong>
+    <p class="muted" style="margin:4px 0 0">
+      {myAddress || 'Obteniendo dirección…'} · {myPos.lat.toFixed(5)}, {myPos.lng.toFixed(5)}
+      {#if myPos.accuracy != null}· ±{Math.round(myPos.accuracy)} m{/if}
+    </p>
+  </div>
+{/if}
 {#if checkResult}
   <div class="card">
     {#if checkResult.matches.length}

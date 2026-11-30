@@ -9,6 +9,7 @@
   let customers = [];
   let loading = true;
   let error = '';
+  let notice = '';
   let search = '';
 
   let showForm = false;
@@ -58,6 +59,22 @@
     catch (e) { error = e.message; }
   }
 
+  async function remove(c) {
+    if (!confirm(`¿Eliminar al cliente "${c.name}"?`)) return;
+    error = ''; notice = '';
+    try {
+      const r = await api(`/customers/${c.id}`, { method: 'DELETE' });
+      if (r?.deactivated) {
+        customers = customers.map(x => x.id === c.id ? { ...x, active: false } : x);
+        notice = `"${c.name}" tiene registros asociados; se marcó como inactivo en lugar de borrarse.`;
+      } else {
+        customers = customers.filter(x => x.id !== c.id);
+        notice = `"${c.name}" eliminado.`;
+      }
+      if (historyFor?.id === c.id) historyFor = null;
+    } catch (e) { error = e.message; }
+  }
+
   async function showHistory(c) {
     historyFor = c;
     sales = []; orders = [];
@@ -85,6 +102,7 @@
 </div>
 
 {#if error}<div class="error-msg card">{error}</div>{/if}
+{#if notice}<div class="card muted">{notice}</div>{/if}
 
 {#if showForm}
   <div class="card">
@@ -124,6 +142,7 @@
                 {#if canWrite}
                   <button class="secondary" style="padding:4px 10px;font-size:12px;margin-left:6px" on:click={() => startEdit(c)}>Editar</button>
                   <button class="secondary" style="padding:4px 10px;font-size:12px;margin-left:6px" on:click={() => toggleActive(c)}>{c.active ? 'Desactivar' : 'Activar'}</button>
+                  <button class="danger" style="padding:4px 10px;font-size:12px;margin-left:6px" on:click={() => remove(c)} title="Eliminar cliente">✕</button>
                 {/if}
               </td>
             </tr>

@@ -271,6 +271,31 @@ router.put('/:id/status', ordersWrite, async (req, res) => {
   }
 });
 
+// DELETE /api/orders/:id — elimina un pedido web.
+// Si el pedido ya generó una venta POS activa, se exige cancelarlo antes
+// (la cancelación revierte stock y marca la venta como cancelada).
+router.delete('/:id', ordersWrite, async (req, res) => {
+  try {
+    const { data: order, error: fErr } = await supabase
+      .from('orders').select('id, order_number, sale_id').eq('id', req.params.id).maybeSingle();
+    if (fErr) throw fErr;
+    if (!order) return res.status(404).json({ error: 'Pedido no encontrado' });
+    if (order.sale_id) {
+      const { data: sale } = await supabase.from('sales').select('status').eq('id', order.sale_id).maybeSingle();
+      if (sale && sale.status !== 'cancelled') {
+        return res.status(409).json({ error: 'El pedido tiene una venta registrada. Cancélalo primero para revertir la venta y el inventario.' });
+      }
+    }
+    const { error } = await supabase.from('orders').delete().eq('id', order.id);
+    if (error) throw error;
+    await logActivity(req, 'order.delete', 'orders', order.id, { order_number: order.order_number });
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[orders DELETE]', err);
+    res.status(500).json({ error: 'Error al eliminar el pedido' });
+  }
+});
+
 // PUT /api/orders/:id/payment — cambia SOLO el estado del pago.
 router.put('/:id/payment', ordersWrite, async (req, res) => {
   try {

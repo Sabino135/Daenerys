@@ -89,6 +89,17 @@
     } catch (e) { error = e.message; }
   }
 
+  async function removeOrder(o) {
+    const num = o.order_number ?? o.id.slice(0, 8);
+    if (!confirm(`¿Eliminar el pedido #${num}? Esta acción no se puede deshacer.`)) return;
+    error = '';
+    try {
+      await api(`/orders/${o.id}`, { method: 'DELETE' });
+      orders = orders.filter(x => x.id !== o.id);
+      if (detail?.id === o.id) closeDetail();
+    } catch (e) { error = e.message; }
+  }
+
   onMount(load);
 </script>
 
@@ -138,6 +149,7 @@
               <td style="white-space:nowrap">
                 <button class="secondary" style="padding:4px 10px;font-size:12px" on:click={() => openDetail(o.id, false)}>Ver</button>
                 <button style="padding:4px 10px;font-size:12px;margin-left:6px" on:click={() => openDetail(o.id, true)}>Gestionar</button>
+                <button class="danger" style="padding:4px 10px;font-size:12px;margin-left:6px" on:click={() => removeOrder(o)} title="Eliminar pedido">✕</button>
               </td>
             </tr>
           {/each}
@@ -231,6 +243,10 @@
           </tbody>
         </table>
       {/if}
+      <div class="flex" style="justify-content:space-between;margin-top:14px">
+        <button class="danger" on:click={() => removeOrder(detail)}>Eliminar pedido</button>
+        <button class="secondary" on:click={closeDetail}>Cerrar</button>
+      </div>
     </div>
   {/if}
 </div>
