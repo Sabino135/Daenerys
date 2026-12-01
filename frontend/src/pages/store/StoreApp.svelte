@@ -42,7 +42,7 @@
       {#if $storeSettings?.logo_url}
         <img class="store-logo" src={$storeSettings.logo_url} alt={$storeSettings.store_name || 'Tienda'} />
       {:else}
-        <img class="store-logo" src="/images/daenerys-logo.svg" alt="Daenerys" />
+        <img class="store-logo" src="/images/logo.png" alt="Daenerys" />
       {/if}
       <span class="store-brand-copy">
         <strong>{$storeSettings?.store_name || 'Daenerys'}</strong>
@@ -57,7 +57,7 @@
       <button class="secondary" on:click={() => navigate('/pedido')}>Rastrear pedido</button>
       <button class="secondary" on:click={() => navigate('/tienda/cuenta')}>Mi cuenta</button>
       {#if isStaff}<button class="secondary" on:click={goPanel}>Panel</button>
-      {:else if !$user}<button class="secondary" on:click={() => navigate('/')}>Acceso personal</button>{/if}
+      {:else if !$user}<button class="secondary" on:click={() => navigate('/login')}>Acceso personal</button>{/if}
     </nav>
   </header>
 

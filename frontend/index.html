@@ -11,6 +11,20 @@
   </head>
   <body>
     <div id="app"></div>
+    <script>
+      // La app usa rutas por hash (#/tienda). Si alguien abre una ruta tipo
+      // /tienda o /pedido/... sin hash, la convertimos para que no caiga
+      // en la pantalla de login.
+      (function () {
+        var p = window.location.pathname;
+        if (p && p !== '/' && p.indexOf('/api') !== 0) {
+          var h = window.location.hash;
+          if (!h || h === '#/') {
+            window.location.replace('/#' + p + window.location.search);
+          }
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

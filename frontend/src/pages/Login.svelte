@@ -43,7 +43,7 @@
   <!-- Panel visual -->
   <aside class="brand-panel">
     <div class="brand-top">
-      <Logo src="/images/daenerys-logo.svg" alt="DAENERYS" width="40" height="40" />
+      <Logo src="/images/logo.png" alt="DAENERYS" width="40" height="40" />
       <span class="brand-name">DAENERYS</span>
     </div>
     <div class="brand-bottom">
@@ -57,7 +57,7 @@
   <main class="form-panel">
     <div class="form-card">
       <div class="login-brand">
-        <Logo src="/images/daenerys-logo-horizontal.svg" alt="DAENERYS BURGERS & BURRITOS" />
+        <Logo src="/images/logo.png" alt="DAENERYS BURGERS & BURRITOS" />
         <div class="login-tagline">BURGER &amp; BURRITOS | Punto de Venta y Administración</div>
       </div>
       {#if mode === 'login'}

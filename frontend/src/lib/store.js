@@ -140,7 +140,7 @@ export async function registerWithEmail(name, email, password) {
 export async function logout() {
   await supabase.auth.signOut();
   user.set(null);
-  // Toda sesión cerrada vuelve a la portada de acceso (/); nadie entra
-  // automáticamente a la tienda ni al panel tras cerrar sesión.
+  // Toda sesión cerrada vuelve a la portada pública de la tienda (/);
+  // el personal entra al panel desde "Acceso personal" (/login).
   navigate('/');
 }

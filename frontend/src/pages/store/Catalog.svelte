@@ -54,10 +54,10 @@
   function scrollToMenu() { document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 </script>
 
-<section class="store-hero" style={(($storeSettings?.cover_image_url || $storeSettings?.banner_url || '/images/cover-default.jpg')) ? `background-image:linear-gradient(rgba(10,15,28,.72),rgba(10,15,28,.82)),url(${$storeSettings.cover_image_url || $storeSettings.banner_url || '/images/cover-default.jpg'});background-size:cover;background-position:center` : ''}>
+<section class="store-hero" style={(($storeSettings?.cover_image_url || $storeSettings?.banner_url || '/images/cover-default.png')) ? `background-image:linear-gradient(rgba(10,15,28,.72),rgba(10,15,28,.82)),url(${$storeSettings.cover_image_url || $storeSettings.banner_url || '/images/cover-default.png'});background-size:cover;background-position:center` : ''}>
   <div>
     {#if $storeSettings?.logo_url || !$storeSettings}
-      <img class="store-hero-logo" src={$storeSettings?.logo_url || '/images/daenerys-logo.svg'} alt={$storeSettings?.store_name || 'Daenerys'} />
+      <img class="store-hero-logo" src={$storeSettings?.logo_url || '/images/logo.png'} alt={$storeSettings?.store_name || 'Daenerys'} />
     {/if}
     <h1>{$storeSettings?.store_name || 'Daenerys'}</h1>
     <p>{$storeSettings?.store_tagline || 'Hamburguesas · Burritos · Carne asada'}</p>
