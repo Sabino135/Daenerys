@@ -1,14 +1,15 @@
 :root {
-  --bg: #0f172a;
-  --panel: #1e293b;
-  --panel2: #273549;
-  --border: #334155;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #f97316;
-  --accent2: #fb923c;
-  --danger: #ef4444;
-  --ok: #22c55e;
+  --bg: #080A10;
+  --panel: #11141D;
+  --panel2: #181C27;
+  --border: #262C3A;
+  --text: #F7F5F0;
+  --muted: #98A0B0;
+  --accent: #D4A64A;
+  --accent2: #F2D18A;
+  --accent-ink: #14100A;
+  --danger: #E5484D;
+  --ok: #34D399;
 }
 * { box-sizing: border-box; }
 body {
@@ -18,6 +19,10 @@ body {
   color: var(--text);
 }
 a { color: var(--accent2); }
+h1, h2, .page-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  letter-spacing: .01em;
+}
 
 .layout { display: flex; min-height: 100vh; }
 .sidebar {
@@ -47,8 +52,8 @@ a { color: var(--accent2); }
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), #ea580c);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: var(--accent-ink);
   flex-shrink: 0;
 }
 .brand-name { font-weight: 800; letter-spacing: .12em; font-size: 14px; color: var(--accent2); }
@@ -85,7 +90,7 @@ a { color: var(--accent2); }
   border-bottom: 1px solid var(--border);
 }
 .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.topbar-left img.logo { width: 120px; height: auto; flex-shrink: 0; }
+.topbar-left img.logo { width: auto; max-width: 190px; height: 46px; object-fit: contain; flex-shrink: 0; }
 .topbar-copy { min-width: 0; }
 .topbar-title { font-weight: 700; font-size: 15px; }
 .topbar-date { font-size: 12px; text-transform: capitalize; }
@@ -110,7 +115,7 @@ a { color: var(--accent2); }
   top: -6px;
   right: -6px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   font-size: 10px;
   font-weight: 700;
   min-width: 17px;
@@ -126,8 +131,8 @@ a { color: var(--accent2); }
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #ea580c);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: var(--accent-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -171,16 +176,17 @@ label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px
 
 button, .btn {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   border: none;
   border-radius: 8px;
   padding: 9px 16px;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
 }
-button:hover, .btn:hover { background: var(--accent2); }
+button:hover, .btn:hover { background: var(--accent2); color: var(--accent-ink); }
 button.secondary, .btn.secondary { background: var(--panel2); border: 1px solid var(--border); color: var(--text); }
 button.danger { background: var(--danger); }
 button:disabled { opacity: .5; cursor: not-allowed; }
@@ -224,7 +230,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   .spacer { display: none; }
   .topbar { padding: 10px 14px; flex-wrap: wrap; }
   .topbar-left { gap: 10px; }
-  .topbar-left img.logo { width: 76px; }
+  .topbar-left img.logo { max-width: 140px; height: 36px; }
   .user-chip-name, .logout-btn { display: none; }
   .main { padding: 16px; }
 }
@@ -267,7 +273,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 /* ===== Tienda online: hero, búsqueda y cuenta ===== */
 .store-hero {
   background:
-    radial-gradient(900px 320px at 10% -20%, rgba(249, 115, 22, .18), transparent 60%),
+    radial-gradient(900px 320px at 10% -20%, rgba(212, 166, 74, .16), transparent 60%),
     linear-gradient(135deg, var(--panel), var(--panel2));
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -299,8 +305,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 .store-cart-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .store-announce {
-  background: linear-gradient(90deg, rgba(249,115,22,.18), rgba(249,115,22,.08));
-  border-bottom: 1px solid rgba(249,115,22,.35);
+  background: linear-gradient(90deg, rgba(212,166,74,.16), rgba(212,166,74,.06));
+  border-bottom: 1px solid rgba(212,166,74,.35);
   color: var(--text);
   text-align: center;
   font-size: 13px;

@@ -42,11 +42,11 @@
       {#if $storeSettings?.logo_url}
         <img class="store-logo" src={$storeSettings.logo_url} alt={$storeSettings.store_name || 'Tienda'} />
       {:else}
-        <img class="store-logo" src="/images/logo.png" alt="Daenerys" />
+        <img class="store-logo" src="/images/daenerys-logo-premium.svg" alt="Daenerys Fast Food & Grill" />
       {/if}
       <span class="store-brand-copy">
-        <strong>{$storeSettings?.store_name || 'Daenerys'}</strong>
-        <span>{$storeSettings?.store_tagline || 'Hamburguesas · Burritos · Carne asada'}</span>
+        <strong>{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'}</strong>
+        <span>{$storeSettings?.store_tagline || 'El sabor que deja huella'}</span>
       </span>
     </button>
     <nav class="store-nav">
@@ -87,7 +87,7 @@
   <footer class="store-footer">
     <div class="store-footer-grid">
       <div>
-        <strong>{$storeSettings?.store_name || 'Daenerys'}</strong>
+        <strong>{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'}</strong>
         {#if $storeSettings?.store_tagline}<p class="muted">{$storeSettings.store_tagline}</p>{/if}
       </div>
       <div class="muted">

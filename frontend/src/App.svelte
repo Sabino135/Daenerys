@@ -113,10 +113,10 @@
   <div class="layout">
     <aside class="sidebar">
       <div class="brand">
-        <Logo src="/images/logo.png" alt="DAENERYS" width="42" height="42" />
+        <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS" width="44" height="44" />
         <div>
           <div class="brand-name">DAENERYS</div>
-          <div class="brand-sub">Hamburguesas · Burritos · Carne asada</div>
+          <div class="brand-sub">Fast Food &amp; Grill</div>
         </div>
       </div>
       <nav>
@@ -137,9 +137,9 @@
     <div class="main-wrap">
       <header class="topbar">
         <div class="topbar-left">
-          <Logo src="/images/logo.png" alt="DAENERYS" width="120" />
+          <Logo src="/images/daenerys-logo-horizontal-premium.svg" alt="DAENERYS FAST FOOD & GRILL" width="170" />
           <div class="topbar-copy">
-            <div class="topbar-title">Panel de administración</div>
+            <div class="topbar-title">Gestión y administración</div>
             <div class="topbar-date muted">{todayStr}</div>
           </div>
         </div>

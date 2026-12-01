@@ -38,7 +38,7 @@
   // Portada del hero: portada configurada → banner → imagen por defecto.
   // Nunca accede a propiedades de un objeto null.
   $: heroImage = $storeSettings?.cover_image_url || $storeSettings?.banner_url || '/images/cover-default.png';
-  $: heroStyle = `background-image:linear-gradient(rgba(10,15,28,.72),rgba(10,15,28,.82)),url(${heroImage});background-size:cover;background-position:center`;
+  $: heroStyle = `background-image:linear-gradient(rgba(8,10,16,.74),rgba(8,10,16,.84)),url(${heroImage});background-size:cover;background-position:center`;
 
   onMount(async () => {
     // La configuración es decorativa: si falla, el catálogo sigue igual.
@@ -61,9 +61,9 @@
 
 <section class="store-hero" style={heroStyle}>
   <div>
-    <img class="store-hero-logo" src={$storeSettings?.logo_url || '/images/logo.png'} alt={$storeSettings?.store_name || 'Daenerys'} />
-    <h1>{$storeSettings?.store_name || 'Daenerys'}</h1>
-    <p>{$storeSettings?.store_tagline || 'Hamburguesas · Burritos · Carne asada'}</p>
+    <img class="store-hero-logo" src={$storeSettings?.logo_url || '/images/daenerys-logo-premium.svg'} alt={$storeSettings?.store_name || 'Daenerys Fast Food & Grill'} />
+    <h1>{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'}</h1>
+    <p>{$storeSettings?.store_tagline || 'El sabor que deja huella. Hamburguesas y burritos preparados para conquistar tu paladar.'}</p>
     {#if $storeSettings?.business_description}<p class="muted" style="margin-top:8px;font-size:14px">{$storeSettings.business_description}</p>{/if}
     <div class="flex" style="margin-top:14px;flex-wrap:wrap">
       <button on:click={scrollToMenu}>Ver menú</button>

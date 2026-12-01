@@ -4,10 +4,10 @@
 
 <footer class="app-footer">
   <div class="footer-inner">
-    <Logo src="/images/logo.png" alt="DAENERYS BURGERS & BURRITOS" width="56" height="56" />
+    <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS FAST FOOD & GRILL" width="56" height="56" />
     <div class="footer-text">
-      <div class="footer-brand">DAENERYS BURGERS &amp; BURRITOS</div>
-      <div class="footer-tag">Sistema de administración y punto de venta</div>
+      <div class="footer-brand">DAENERYS FAST FOOD &amp; GRILL</div>
+      <div class="footer-tag">Plataforma de gestión y administración</div>
     </div>
   </div>
 </footer>

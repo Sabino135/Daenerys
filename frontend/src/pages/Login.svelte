@@ -43,26 +43,32 @@
   <!-- Panel visual -->
   <aside class="brand-panel">
     <div class="brand-top">
-      <Logo src="/images/logo.png" alt="DAENERYS" width="40" height="40" />
-      <span class="brand-name">DAENERYS</span>
+      <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS" width="44" height="44" />
+      <div class="brand-name-wrap">
+        <span class="brand-name">DAENERYS</span>
+        <span class="brand-name-sub">Fast Food &amp; Grill</span>
+      </div>
     </div>
     <div class="brand-bottom">
-      <p class="tagline">Tu negocio, bajo control.</p>
-      <p class="brand-sub">Punto de venta, inventario y reportes para tu restaurante — todo en un solo lugar.</p>
+      <p class="tagline">El sabor que deja huella.</p>
+      <p class="brand-sub">Hamburguesas y burritos preparados para conquistar tu paladar. Descubre la experiencia Daenerys.</p>
+      <div class="brand-divider"></div>
+      <p class="brand-kicker">Plataforma de gestión y administración</p>
     </div>
-    <p class="tagline-mobile">Tu negocio, bajo control.</p>
+    <p class="tagline-mobile">El sabor que deja huella.</p>
   </aside>
 
   <!-- Panel del formulario -->
   <main class="form-panel">
     <div class="form-card">
       <div class="login-brand">
-        <Logo src="/images/logo.png" alt="DAENERYS BURGERS & BURRITOS" />
-        <div class="login-tagline">BURGER &amp; BURRITOS | Punto de Venta y Administración</div>
+        <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS FAST FOOD & GRILL" />
+        <div class="login-org">DAENERYS FAST FOOD &amp; GRILL</div>
+        <div class="login-tagline">Plataforma de gestión y administración</div>
       </div>
       {#if mode === 'login'}
-        <h1>Iniciar sesión</h1>
-        <p class="muted">Accede al panel de administración de tu restaurante.</p>
+        <h1>Bienvenido a Daenerys</h1>
+        <p class="muted">Gestiona tu negocio con una plataforma diseñada para crecer.</p>
       {:else if mode === 'register'}
         <h1>Crear cuenta</h1>
         <p class="muted">Crea tu cuenta. El personal del negocio es dado de alta por un administrador.</p>
@@ -131,7 +137,7 @@
         <p class="note register-note">¿No tienes cuenta? <button type="button" class="link-btn" on:click={() => { mode = 'register'; error = ''; info = ''; }}>Regístrate</button></p>
       {/if}
 
-      <p class="note">DAENERYS BURGERS &amp; BURRITOS · Punto de Venta y Administración</p>
+      <p class="note">DAENERYS FAST FOOD &amp; GRILL · Plataforma de gestión y administración</p>
       <p class="note"><button type="button" class="link-btn" on:click={() => navigate('/tienda')}>¿Solo quieres ver el menú? Visitar la tienda →</button></p>
     </div>
   </main>
@@ -140,60 +146,74 @@
 <style>
   .login-screen {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1.15fr 1fr;
     min-height: 100vh;
-    background: #0a0f1c;
+    background: #080A10;
   }
 
   /* Panel de marca */
   .brand-panel {
     position: relative;
     background-image:
-      linear-gradient(160deg, rgba(10, 15, 28, .55) 0%, rgba(10, 15, 28, .92) 70%),
+      linear-gradient(160deg, rgba(8, 10, 16, .55) 0%, rgba(8, 10, 16, .93) 72%),
       url('/images/login-bg.jpg');
     background-size: cover;
     background-position: center;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 40px 48px;
+    padding: 44px 52px;
   }
   .brand-top {
     display: flex;
     align-items: center;
-    gap: 12px;
-    color: #fff;
+    gap: 14px;
   }
-  .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #f97316, #ea580c);
-    color: #fff;
-    box-shadow: 0 8px 24px rgba(249, 115, 22, .35);
-  }
+  .brand-name-wrap { display: flex; flex-direction: column; }
   .brand-name {
-    font-weight: 800;
-    letter-spacing: .14em;
-    font-size: 15px;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    letter-spacing: .18em;
+    font-size: 17px;
+    color: #F2D18A;
+  }
+  .brand-name-sub {
+    font-size: 10.5px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: rgba(247, 245, 240, .55);
+    margin-top: 2px;
   }
   .tagline-mobile { display: none; }
-  .brand-bottom { max-width: 460px; }
+  .brand-bottom { max-width: 500px; }
   .tagline {
-    color: #fff;
-    font-size: clamp(34px, 4vw, 52px);
-    font-weight: 800;
-    line-height: 1.05;
-    margin: 0 0 14px;
-    letter-spacing: -.02em;
+    color: #F7F5F0;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(36px, 4.2vw, 56px);
+    font-weight: 700;
+    line-height: 1.08;
+    margin: 0 0 16px;
+    letter-spacing: -.01em;
   }
   .brand-sub {
-    color: rgba(226, 232, 240, .75);
-    font-size: 15px;
-    line-height: 1.6;
+    color: rgba(247, 245, 240, .72);
+    font-size: 15.5px;
+    line-height: 1.65;
+    margin: 0;
+    max-width: 460px;
+  }
+  .brand-divider {
+    width: 64px;
+    height: 2px;
+    background: linear-gradient(90deg, #D4A64A, transparent);
+    margin: 26px 0 14px;
+  }
+  .brand-kicker {
+    color: #D4A64A;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
     margin: 0;
   }
 
@@ -202,42 +222,58 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 24px;
+    padding: 44px 28px;
     background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(30, 58, 138, .25), transparent 60%),
-      radial-gradient(900px 500px at -10% 110%, rgba(249, 115, 22, .08), transparent 55%),
-      #0a0f1c;
+      radial-gradient(1100px 560px at 85% -12%, rgba(212, 166, 74, .10), transparent 60%),
+      radial-gradient(800px 480px at -12% 112%, rgba(212, 166, 74, .05), transparent 55%),
+      #080A10;
   }
-  .form-card { width: 100%; max-width: 400px; }
-  .login-brand {
-    text-align: center;
-    margin-bottom: 26px;
+  .form-card {
+    width: 100%;
+    max-width: 410px;
+    background: #0E1119;
+    border: 1px solid #232838;
+    border-radius: 18px;
+    padding: 34px 30px 26px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
   }
+  .login-brand { text-align: center; margin-bottom: 24px; }
   .login-brand :global(img.logo) {
-    width: 220px;
-    max-width: 80%;
-    margin: 0 auto 12px;
-    filter: drop-shadow(0 10px 30px rgba(249, 115, 22, .18));
+    width: 150px;
+    height: auto;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(212, 166, 74, .22);
   }
-  .login-tagline {
-    color: #fb923c;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .14em;
+  .login-org {
+    color: #F2D18A;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .2em;
     text-transform: uppercase;
   }
+  .login-tagline {
+    color: #98A0B0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
   .form-card h1 {
-    color: #fff;
-    font-size: 26px;
-    font-weight: 800;
+    color: #F7F5F0;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 27px;
+    font-weight: 700;
     margin: 0 0 6px;
     letter-spacing: -.01em;
+    text-align: center;
   }
-  .muted { color: #7c8aa5; font-size: 14px; margin: 0 0 24px; }
+  .muted { color: #98A0B0; font-size: 14px; margin: 0 0 24px; text-align: center; }
 
   .error-msg {
-    background: rgba(239, 68, 68, .12);
-    border: 1px solid rgba(239, 68, 68, .4);
+    background: rgba(229, 72, 77, .12);
+    border: 1px solid rgba(229, 72, 77, .4);
     color: #fca5a5;
     font-size: 13px;
     padding: 10px 14px;
@@ -245,9 +281,9 @@
     margin-bottom: 16px;
   }
   .info-msg {
-    background: rgba(34, 197, 94, .1);
-    border: 1px solid rgba(34, 197, 94, .35);
-    color: #86efac;
+    background: rgba(52, 211, 153, .1);
+    border: 1px solid rgba(52, 211, 153, .35);
+    color: #6ee7b7;
     font-size: 13px;
     padding: 10px 14px;
     border-radius: 10px;
@@ -261,16 +297,19 @@
     justify-content: center;
     gap: 10px;
     background: #fff;
-    color: #111827;
+    color: #1a1a1a;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
-    padding: 11px 16px;
+    padding: 12px 16px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background .15s ease, transform .15s ease;
+    transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
   }
-  .google-btn:hover { background: #f3f4f6; }
+  .google-btn:hover {
+    background: #f7f5f0;
+    box-shadow: 0 6px 20px rgba(212, 166, 74, .18);
+  }
   .google-btn:active { transform: scale(.99); }
 
   .divider {
@@ -278,21 +317,21 @@
     align-items: center;
     gap: 12px;
     margin: 20px 0;
-    color: #5b6b85;
-    font-size: 12px;
+    color: #6b7280;
+    font-size: 11.5px;
     text-transform: uppercase;
-    letter-spacing: .08em;
+    letter-spacing: .1em;
   }
   .divider::before, .divider::after {
     content: '';
     flex: 1;
     height: 1px;
-    background: #1e293b;
+    background: #232838;
   }
 
   label {
     font-size: 13px;
-    color: #9fb0c9;
+    color: #c3c9d6;
     display: block;
     margin-bottom: 6px;
     font-weight: 500;
@@ -303,25 +342,25 @@
     left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: #5b6b85;
+    color: #7c8494;
     pointer-events: none;
   }
   .input-wrap input {
     width: 100%;
-    padding: 12px 42px 12px 42px;
+    padding: 13px 44px 13px 44px;
     border-radius: 12px;
-    border: 1px solid #243049;
-    background: #101828;
-    color: #e2e8f0;
+    border: 1px solid #2A3040;
+    background: #0B0E15;
+    color: #F7F5F0;
     font-size: 14px;
     margin-bottom: 0;
     transition: border-color .15s ease, box-shadow .15s ease;
   }
-  .input-wrap input::placeholder { color: #475569; }
+  .input-wrap input::placeholder { color: #565e70; }
   .input-wrap input:focus {
     outline: none;
-    border-color: #f97316;
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, .15);
+    border-color: #D4A64A;
+    box-shadow: 0 0 0 3px rgba(212, 166, 74, .18);
   }
   .eye-btn {
     position: absolute;
@@ -330,21 +369,22 @@
     transform: translateY(-50%);
     background: transparent;
     border: none;
-    color: #5b6b85;
+    color: #7c8494;
     padding: 6px;
     border-radius: 8px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
   }
-  .eye-btn:hover { color: #cbd5e1; background: rgba(255,255,255,.05); }
+  .eye-btn:hover { color: #F7F5F0; background: rgba(255,255,255,.05); }
 
   .forgot-row { text-align: right; margin: -6px 0 18px; }
   .link-btn {
     background: none;
     border: none;
-    color: #fb923c;
+    color: #F2D18A;
     font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     padding: 0;
   }
@@ -352,27 +392,32 @@
 
   .submit-btn {
     width: 100%;
-    background: linear-gradient(135deg, #f97316, #ea580c);
-    color: #fff;
+    background: linear-gradient(135deg, #F2D18A, #D4A64A 55%, #B98F3E);
+    color: #14100A;
     border: none;
     border-radius: 12px;
-    padding: 13px 16px;
+    padding: 14px 16px;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: .02em;
     cursor: pointer;
-    transition: filter .15s ease, transform .15s ease;
+    transition: filter .15s ease, transform .15s ease, box-shadow .15s ease;
     margin-top: 4px;
+    box-shadow: 0 10px 30px rgba(212, 166, 74, .22);
   }
-  .submit-btn:hover { filter: brightness(1.08); }
+  .submit-btn:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 12px 36px rgba(212, 166, 74, .32);
+  }
   .submit-btn:active { transform: scale(.99); }
   .submit-btn:disabled { opacity: .55; cursor: not-allowed; }
 
   .register-note { margin-top: 18px; }
-  .register-note .link-btn { font-size: 13px; font-weight: 600; }
+  .register-note .link-btn { font-size: 13px; font-weight: 700; }
 
   .note {
-    margin-top: 28px;
-    color: #4b5b75;
+    margin-top: 24px;
+    color: #565e70;
     font-size: 12px;
     text-align: center;
     line-height: 1.5;
@@ -382,20 +427,22 @@
   @media (max-width: 900px) {
     .login-screen { grid-template-columns: 1fr; }
     .brand-panel {
-      min-height: 240px;
-      padding: 24px;
+      min-height: 230px;
+      padding: 26px;
       background-image:
-        linear-gradient(160deg, rgba(10, 15, 28, .5) 0%, rgba(10, 15, 28, .88) 100%),
+        linear-gradient(160deg, rgba(8, 10, 16, .5) 0%, rgba(8, 10, 16, .9) 100%),
         url('/images/login-bg.jpg');
     }
     .brand-bottom { display: none; }
     .tagline-mobile {
       display: block;
-      color: #fff;
-      font-size: 22px;
-      font-weight: 800;
-      margin: 12px 0 0;
+      color: #F7F5F0;
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 14px 0 0;
     }
-    .form-panel { padding: 32px 20px 48px; }
+    .form-panel { padding: 30px 18px 48px; }
+    .form-card { padding: 28px 20px 22px; border-radius: 16px; }
   }
 </style>

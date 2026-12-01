@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { api, fmtMoney, fmtDate } from '../lib/api';
   import { user } from '../lib/store';
+  import { supabase } from '../lib/supabase';
   import WhatsAppButton from '../lib/WhatsAppButton.svelte';
 
   const ORDER_STATUS = {
@@ -100,7 +101,17 @@
     } catch (e) { error = e.message; }
   }
 
-  onMount(load);
+  // Realtime: recarga la lista cuando llega un pedido nuevo o cambia
+  // el estado de uno existente. Requiere la migración 0006; si no está
+  // aplicada, el canal simplemente no recibe eventos y todo sigue igual.
+  onMount(() => {
+    load();
+    const channel = supabase
+      .channel('orders-realtime')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => load())
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  });
 </script>
 
 <h2 class="page-title">Pedidos en línea</h2>
@@ -127,6 +138,7 @@
   <input type="date" bind:value={fTo} on:change={load} style="width:auto" title="Hasta" />
   <input placeholder="Cliente o teléfono…" bind:value={fQ} on:keydown={(e) => e.key === 'Enter' && load()} style="width:200px" />
   <button class="secondary" on:click={load}>Filtrar</button>
+  <button class="secondary" on:click={load} title="Recargar pedidos">↻ Actualizar</button>
 </div>
 
 <div class="grid cols-2">

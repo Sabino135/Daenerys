@@ -1,6 +1,6 @@
 <script>
-  export let src = '/images/logo.png';
-  export let alt = 'DAENERYS BURGERS & BURRITOS';
+  export let src = '/images/daenerys-logo-premium.svg';
+  export let alt = 'DAENERYS FAST FOOD & GRILL';
   export let width = null;
   export let height = null;
 </script>

@@ -39,8 +39,8 @@
 <div class="reset-screen">
   <div class="reset-card card">
     <div class="reset-brand">
-      <Logo src="/images/logo.png" alt="DAENERYS BURGERS & BURRITOS" />
-      <div class="reset-tagline">BURGER &amp; BURRITOS | Punto de Venta y Administración</div>
+      <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS FAST FOOD & GRILL" />
+      <div class="reset-tagline">Daenerys Fast Food &amp; Grill</div>
     </div>
     <h1 class="page-title" style="margin:0 0 6px">Nueva contraseña</h1>
     <p class="muted" style="margin:0 0 20px">Elige una nueva contraseña para tu cuenta.</p>
@@ -84,9 +84,9 @@
     justify-content: center;
     padding: 32px 20px;
     background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(30, 58, 138, .25), transparent 60%),
-      radial-gradient(900px 500px at -10% 110%, rgba(249, 115, 22, .08), transparent 55%),
-      #0a0f1c;
+      radial-gradient(1100px 560px at 80% -10%, rgba(212, 166, 74, .10), transparent 60%),
+      radial-gradient(800px 480px at -10% 110%, rgba(212, 166, 74, .05), transparent 55%),
+      #080A10;
   }
   .reset-card {
     width: 100%;
@@ -97,16 +97,16 @@
     padding: 28px;
   }
   .reset-brand { text-align: center; margin-bottom: 22px; }
-  .reset-brand :global(img.logo) { width: 200px; max-width: 80%; margin: 0 auto 10px; }
+  .reset-brand :global(img.logo) { width: 170px; max-width: 80%; margin: 0 auto 10px; border-radius: 16px; }
   .reset-tagline {
-    color: #fb923c;
+    color: #F2D18A;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: .14em;
+    letter-spacing: .18em;
     text-transform: uppercase;
   }
-  .page-title { color: #fff; font-size: 24px; font-weight: 800; }
-  .muted { color: #7c8aa5; font-size: 14px; }
+  .page-title { color: #F7F5F0; font-size: 24px; font-weight: 800; }
+  .muted { color: #98A0B0; font-size: 14px; }
   .error-msg {
     background: rgba(239, 68, 68, .12);
     border: 1px solid rgba(239, 68, 68, .4);
@@ -121,24 +121,24 @@
     width: 100%;
     padding: 12px 42px 12px 14px;
     border-radius: 12px;
-    border: 1px solid #243049;
-    background: #101828;
-    color: #e2e8f0;
+    border: 1px solid #2A3040;
+    background: #0B0E15;
+    color: #F7F5F0;
     font-size: 14px;
   }
-  .input-wrap input:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,.15); }
+  .input-wrap input:focus { outline: none; border-color: #D4A64A; box-shadow: 0 0 0 3px rgba(212,166,74,.18); }
   input:not(.input-wrap input) {
     width: 100%;
     padding: 12px 14px;
     border-radius: 12px;
-    border: 1px solid #243049;
-    background: #101828;
-    color: #e2e8f0;
+    border: 1px solid #2A3040;
+    background: #0B0E15;
+    color: #F7F5F0;
     font-size: 14px;
     margin-bottom: 16px;
   }
-  input::placeholder { color: #475569; }
-  label { color: #9fb0c9; font-size: 13px; display: block; margin-bottom: 6px; font-weight: 500; }
+  input::placeholder { color: #565e70; }
+  label { color: #c3c9d6; font-size: 13px; display: block; margin-bottom: 6px; font-weight: 500; }
   .eye-btn {
     position: absolute;
     right: 8px;
@@ -146,22 +146,22 @@
     transform: translateY(-50%);
     background: transparent;
     border: none;
-    color: #5b6b85;
+    color: #7c8494;
     padding: 6px;
     border-radius: 8px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
   }
-  .eye-btn:hover { color: #cbd5e1; }
+  .eye-btn:hover { color: #F7F5F0; }
   .submit-btn {
-    background: linear-gradient(135deg, #f97316, #ea580c);
-    color: #fff;
+    background: linear-gradient(135deg, #F2D18A, #D4A64A 55%, #B98F3E);
+    color: #14100A;
     border: none;
     border-radius: 12px;
     padding: 13px 16px;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     margin-top: 8px;
   }
@@ -170,8 +170,9 @@
   .link-btn {
     background: none;
     border: none;
-    color: #fb923c;
+    color: #F2D18A;
     font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     padding: 0;
   }

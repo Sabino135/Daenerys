@@ -240,7 +240,7 @@
         {:else if f.type === 'color'}
           <div class="flex" style="gap:8px">
             <input id="set-{f.name}" type="color" bind:value={form[f.name]} style="width:56px;padding:2px;height:38px;cursor:pointer" />
-            <input type="text" bind:value={form[f.name]} placeholder="#f97316" style="margin-bottom:0" />
+            <input type="text" bind:value={form[f.name]} placeholder="#D4A64A" style="margin-bottom:0" />
           </div>
         {:else if f.type === 'number'}
           <input id="set-{f.name}" type="number" step="0.01" bind:value={form[f.name]} />
@@ -311,7 +311,7 @@
               {#if f.type === 'color'}
                 <div class="flex" style="gap:8px">
                   <input id="gen-{f.name}" type="color" bind:value={form[f.name]} style="width:56px;padding:2px;height:38px;cursor:pointer" />
-                  <input type="text" bind:value={form[f.name]} placeholder="#f97316" style="margin-bottom:0" />
+                  <input type="text" bind:value={form[f.name]} placeholder="#D4A64A" style="margin-bottom:0" />
                 </div>
               {:else if f.type === 'number'}
                 <input id="gen-{f.name}" type="number" step={f.name === 'tax_rate' ? '0.0001' : '1'} bind:value={form[f.name]} />
