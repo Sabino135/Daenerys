@@ -1,5 +1,5 @@
 {
-  "name": "sistema-ia-pos",
+  "name": "daenerys",
   "private": true,
   "version": "1.0.0",
   "description": "Sistema integral de administración y punto de venta (Svelte + Node.js + Supabase)",

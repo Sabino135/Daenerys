@@ -41,6 +41,8 @@
     <button class="store-brand" on:click={goStore}>
       {#if $storeSettings?.logo_url}
         <img class="store-logo" src={$storeSettings.logo_url} alt={$storeSettings.store_name || 'Tienda'} />
+      {:else}
+        <img class="store-logo" src="/images/daenerys-logo.svg" alt="Daenerys" />
       {/if}
       <span class="store-brand-copy">
         <strong>{$storeSettings?.store_name || 'Daenerys'}</strong>

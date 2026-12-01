@@ -1,4 +1,4 @@
-# SISTEMA IA — POS y Administración
+# DAENERYS — POS y Administración
 
 Sistema integral de administración y punto de venta para negocio de hamburguesas y burritos.
 

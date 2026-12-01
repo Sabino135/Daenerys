@@ -42,13 +42,18 @@
     uploading = null;
   }
 
-  const FIELDS = [
+  // Campos que se muestran en la portada de la tienda online (página principal)
+  const PORTADA_FIELDS = [
     { name: 'store_name', label: 'Nombre de la tienda' },
     { name: 'store_tagline', label: 'Eslogan' },
     { name: 'logo_url', label: 'Logotipo', image: true },
     { name: 'cover_image_url', label: 'Imagen de portada (fondo del hero)', image: true },
     { name: 'banner_url', label: 'Banner promocional', image: true },
     { name: 'business_description', label: 'Descripción del negocio', type: 'textarea' },
+    { name: 'announcement', label: 'Aviso para clientes (se muestra en la tienda)', type: 'textarea', placeholder: 'Ej. Cerramos el 25 de diciembre' },
+    { name: 'theme_color', label: 'Color principal de la tienda', type: 'color' }
+  ];
+  const FIELDS = [
     { name: 'business_hours', label: 'Horarios de atención', placeholder: 'Lun-Dom 11:00 a 22:00' },
     { name: 'business_email', label: 'Correo electrónico', type: 'email' },
     { name: 'phone', label: 'Teléfono' },
@@ -57,7 +62,6 @@
     { name: 'social_facebook', label: 'Facebook (URL)' },
     { name: 'social_instagram', label: 'Instagram (URL)' },
     { name: 'social_tiktok', label: 'TikTok (URL)' },
-    { name: 'announcement', label: 'Aviso para clientes (se muestra en la tienda)', type: 'textarea', placeholder: 'Ej. Cerramos el 25 de diciembre' },
     { name: 'delivery_fee', label: 'Tarifa plana de envío (MXN)', type: 'number' }
   ];
   const CHECKS = [
@@ -70,7 +74,6 @@
   ];
   // Configuración general del sistema (migración 0004)
   const GENERAL_FIELDS = [
-    { name: 'theme_color', label: 'Color principal de la tienda', type: 'color' },
     { name: 'tax_rate', label: 'Tasa de impuesto (ej. 0.16 = 16%)', type: 'number' },
     { name: 'currency', label: 'Moneda' },
     { name: 'timezone', label: 'Zona horaria' },
@@ -193,7 +196,7 @@
     saving = true; error = ''; saved = '';
     try {
       const body = {};
-      for (const f of FIELDS) {
+      for (const f of [...PORTADA_FIELDS, ...FIELDS]) {
         body[f.name] = f.type === 'number' ? (form[f.name] === '' ? 0 : Number(form[f.name])) : (form[f.name] ?? '');
       }
       for (const f of GENERAL_FIELDS) {
@@ -221,9 +224,38 @@
   <p class="muted">Cargando…</p>
 {:else}
   <div class="grid cols-2">
+    <div>
     <div class="card">
-      <h3>Información del negocio</h3>
-      {#each FIELDS as f}
+      <h3>Portada de la tienda (página principal)</h3>
+      <p class="muted" style="font-size:12px;margin-top:-6px">Todo lo que ven los clientes al abrir la tienda: nombre, eslogan, logo, imagen de fondo, aviso y color.</p>
+      {#each PORTADA_FIELDS as f}
+        <label for="set-{f.name}">{f.label}</label>
+        {#if f.image}
+          {#if form[f.name]}<img src={form[f.name]} alt="" style="max-height:80px;border-radius:8px;margin-bottom:6px;display:block" />{/if}
+          <input id="set-{f.name}" type="file" accept="image/*"
+            disabled={uploading === f.name}
+            on:change={(e) => onImagePick(f.name, e)} />
+          <small class="muted">{uploading === f.name ? 'Subiendo…' : 'PNG, JPG, WebP o SVG · máx. 5 MB'}</small>
+          {#if form[f.name]}<button type="button" class="link-btn" style="font-size:12px" on:click={() => form[f.name] = ''}>Quitar imagen</button>{/if}
+        {:else if f.type === 'color'}
+          <div class="flex" style="gap:8px">
+            <input id="set-{f.name}" type="color" bind:value={form[f.name]} style="width:56px;padding:2px;height:38px;cursor:pointer" />
+            <input type="text" bind:value={form[f.name]} placeholder="#f97316" style="margin-bottom:0" />
+          </div>
+        {:else if f.type === 'number'}
+          <input id="set-{f.name}" type="number" step="0.01" bind:value={form[f.name]} />
+        {:else if f.type === 'textarea'}
+          <textarea id="set-{f.name}" rows="2" placeholder={f.placeholder || ''} bind:value={form[f.name]}></textarea>
+        {:else if f.type === 'email'}
+          <input id="set-{f.name}" type="email" bind:value={form[f.name]} />
+        {:else}
+          <input id="set-{f.name}" type="text" placeholder={f.placeholder || ''} bind:value={form[f.name]} />
+        {/if}
+      {/each}
+    </div>
+    <div class="card">
+        <h3>Información del negocio</h3>
+        {#each FIELDS as f}
         <label for="set-{f.name}">{f.label}</label>
         {#if f.image}
           {#if form[f.name]}<img src={form[f.name]} alt="" style="max-height:80px;border-radius:8px;margin-bottom:6px;display:block" />{/if}
@@ -242,6 +274,7 @@
           <input id="set-{f.name}" type="text" placeholder={f.placeholder || ''} bind:value={form[f.name]} />
         {/if}
       {/each}
+    </div>
     </div>
 
     <div>

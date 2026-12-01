@@ -1,5 +1,5 @@
 <script>
-  export let src = '/images/logo.png';
+  export let src = '/images/daenerys-logo-horizontal.svg';
   export let alt = 'DAENERYS BURGERS & BURRITOS';
   export let width = null;
   export let height = null;

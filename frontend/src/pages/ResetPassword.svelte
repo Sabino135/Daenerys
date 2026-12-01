@@ -39,7 +39,7 @@
 <div class="reset-screen">
   <div class="reset-card card">
     <div class="reset-brand">
-      <Logo src="/images/logo.png" alt="DAENERYS BURGERS & BURRITOS" />
+      <Logo src="/images/daenerys-logo-horizontal.svg" alt="DAENERYS BURGERS & BURRITOS" />
       <div class="reset-tagline">BURGER &amp; BURRITOS | Punto de Venta y Administración</div>
     </div>
     <h1 class="page-title" style="margin:0 0 6px">Nueva contraseña</h1>
