@@ -35,10 +35,15 @@
   $: total = subtotal + tax;
   $: waMessage = orderWhatsAppMessage({ items: $cart, total });
   $: storePhone = $storeSettings?.whatsapp || $storeSettings?.phone || '';
+  // Portada del hero: portada configurada → banner → imagen por defecto.
+  // Nunca accede a propiedades de un objeto null.
+  $: heroImage = $storeSettings?.cover_image_url || $storeSettings?.banner_url || '/images/cover-default.png';
+  $: heroStyle = `background-image:linear-gradient(rgba(10,15,28,.72),rgba(10,15,28,.82)),url(${heroImage});background-size:cover;background-position:center`;
 
   onMount(async () => {
+    // La configuración es decorativa: si falla, el catálogo sigue igual.
+    loadStoreSettings().catch(() => {});
     try {
-      await loadStoreSettings();
       products = await api('/store/products');
       const seen = new Map();
       for (const p of products) {
@@ -54,11 +59,9 @@
   function scrollToMenu() { document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 </script>
 
-<section class="store-hero" style={(($storeSettings?.cover_image_url || $storeSettings?.banner_url || '/images/cover-default.png')) ? `background-image:linear-gradient(rgba(10,15,28,.72),rgba(10,15,28,.82)),url(${$storeSettings.cover_image_url || $storeSettings.banner_url || '/images/cover-default.png'});background-size:cover;background-position:center` : ''}>
+<section class="store-hero" style={heroStyle}>
   <div>
-    {#if $storeSettings?.logo_url || !$storeSettings}
-      <img class="store-hero-logo" src={$storeSettings?.logo_url || '/images/logo.png'} alt={$storeSettings?.store_name || 'Daenerys'} />
-    {/if}
+    <img class="store-hero-logo" src={$storeSettings?.logo_url || '/images/logo.png'} alt={$storeSettings?.store_name || 'Daenerys'} />
     <h1>{$storeSettings?.store_name || 'Daenerys'}</h1>
     <p>{$storeSettings?.store_tagline || 'Hamburguesas · Burritos · Carne asada'}</p>
     {#if $storeSettings?.business_description}<p class="muted" style="margin-top:8px;font-size:14px">{$storeSettings.business_description}</p>{/if}
