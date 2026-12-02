@@ -97,7 +97,7 @@
     padding: 28px;
   }
   .reset-brand { text-align: center; margin-bottom: 22px; }
-  .reset-brand :global(img.logo) { width: 170px; max-width: 80%; margin: 0 auto 10px; border-radius: 16px; }
+  .reset-brand :global(.logo) { width: 170px; max-width: 80%; margin: 0 auto 10px; border-radius: 16px; }
   .reset-tagline {
     color: #F2D18A;
     font-size: 11px;

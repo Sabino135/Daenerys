@@ -27,7 +27,7 @@
     max-width: 1200px;
     margin: 0 auto;
   }
-  .footer-inner :global(img.logo) {
+  .footer-inner :global(.logo) {
     width: 56px;
     height: 56px;
     object-fit: contain;
@@ -47,7 +47,7 @@
   @media (max-width: 900px) {
     .app-footer { padding: 12px 16px; }
     .footer-inner { flex-direction: column; gap: 6px; text-align: center; }
-    .footer-inner :global(img.logo) { width: 44px; height: 44px; }
+    .footer-inner :global(.logo) { width: 44px; height: 44px; }
     .footer-text { text-align: center; }
   }
 </style>

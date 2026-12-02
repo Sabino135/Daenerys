@@ -157,20 +157,44 @@
   /* Panel de marca */
   .brand-panel {
     position: relative;
-    background-image:
-      linear-gradient(160deg, rgba(8, 10, 16, .55) 0%, rgba(8, 10, 16, .93) 72%),
-      url('/images/login-bg.jpg');
-    background-size: cover;
-    background-position: center;
+    background:
+      radial-gradient(900px 500px at 80% -10%, rgba(212, 166, 74, .16), transparent 60%),
+      radial-gradient(700px 480px at -10% 110%, rgba(212, 166, 74, .07), transparent 55%),
+      linear-gradient(160deg, #0E1119 0%, #080A10 100%);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 44px 52px;
+    overflow: hidden;
+  }
+  .brand-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212, 166, 74, .04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 166, 74, .04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 30% 50%, black 20%, transparent 75%);
+    pointer-events: none;
+  }
+  .brand-panel::after {
+    content: '';
+    position: absolute;
+    bottom: -120px;
+    right: -80px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 166, 74, .12), transparent 70%);
+    pointer-events: none;
   }
   .brand-top {
     display: flex;
     align-items: center;
     gap: 14px;
+    position: relative;
+    z-index: 1;
   }
   .brand-name-wrap { display: flex; flex-direction: column; }
   .brand-name {
@@ -188,7 +212,7 @@
     margin-top: 2px;
   }
   .tagline-mobile { display: none; }
-  .brand-bottom { max-width: 500px; }
+  .brand-bottom { max-width: 500px; position: relative; z-index: 1; }
   .tagline {
     color: #F7F5F0;
     font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -241,7 +265,7 @@
     box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
   }
   .login-brand { text-align: center; margin-bottom: 24px; }
-  .login-brand :global(img.logo) {
+  .login-brand :global(.logo) {
     width: 150px;
     height: auto;
     margin: 0 auto 14px;
@@ -432,9 +456,9 @@
     .brand-panel {
       min-height: 230px;
       padding: 26px;
-      background-image:
-        linear-gradient(160deg, rgba(8, 10, 16, .5) 0%, rgba(8, 10, 16, .9) 100%),
-        url('/images/login-bg.jpg');
+      background:
+        radial-gradient(600px 300px at 80% -10%, rgba(212, 166, 74, .14), transparent 60%),
+        linear-gradient(160deg, #0E1119 0%, #080A10 100%);
     }
     .brand-bottom { display: none; }
     .tagline-mobile {
@@ -444,6 +468,8 @@
       font-size: 24px;
       font-weight: 700;
       margin: 14px 0 0;
+      position: relative;
+      z-index: 1;
     }
     .form-panel { padding: 30px 18px 48px; }
     .form-card { padding: 28px 20px 22px; border-radius: 16px; }

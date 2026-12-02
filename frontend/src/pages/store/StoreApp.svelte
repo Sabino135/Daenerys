@@ -4,6 +4,7 @@
   import { cartCount } from '../../lib/cart';
   import { storeSettings, loadStoreSettings } from '../../lib/storefront';
   import WhatsAppButton from '../../lib/WhatsAppButton.svelte';
+  import Logo from '../../lib/Logo.svelte';
   import Catalog from './Catalog.svelte';
   import Checkout from './Checkout.svelte';
   import OrderStatus from './OrderStatus.svelte';
@@ -42,7 +43,7 @@
       {#if $storeSettings?.logo_url}
         <img class="store-logo" src={$storeSettings.logo_url} alt={$storeSettings.store_name || 'Tienda'} />
       {:else}
-        <img class="store-logo" src="/images/daenerys-logo-premium.svg" alt="Daenerys Fast Food & Grill" />
+        <Logo src="/images/daenerys-logo-premium.svg" alt="Daenerys Fast Food & Grill" height="44" className="store-logo" />
       {/if}
       <span class="store-brand-copy">
         <strong>{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'}</strong>

@@ -6,6 +6,7 @@
   import { storeSettings, loadStoreSettings } from '../../lib/storefront';
   import { orderWhatsAppMessage } from '../../lib/whatsapp';
   import WhatsAppButton from '../../lib/WhatsAppButton.svelte';
+  import Logo from '../../lib/Logo.svelte';
 
   let products = [];
   let categories = [];
@@ -61,7 +62,11 @@
 
 <section class="store-hero" style={heroStyle}>
   <div>
-    <img class="store-hero-logo" src={$storeSettings?.logo_url || '/images/daenerys-logo-premium.svg'} alt={$storeSettings?.store_name || 'Daenerys Fast Food & Grill'} />
+    {#if $storeSettings?.logo_url}
+      <img class="store-hero-logo" src={$storeSettings.logo_url} alt={$storeSettings?.store_name || 'Daenerys Fast Food & Grill'} />
+    {:else}
+      <Logo src="/images/daenerys-logo-premium.svg" alt={$storeSettings?.store_name || 'Daenerys Fast Food & Grill'} width="280" className="store-hero-logo" />
+    {/if}
     <h1>{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'}</h1>
     <p>{$storeSettings?.store_tagline || 'El sabor que deja huella. Hamburguesas y burritos preparados para conquistar tu paladar.'}</p>
     {#if $storeSettings?.business_description}<p class="muted" style="margin-top:8px;font-size:14px">{$storeSettings.business_description}</p>{/if}
