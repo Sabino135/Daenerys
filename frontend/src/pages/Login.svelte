@@ -1,5 +1,7 @@
 <script>
+  import { onMount } from 'svelte';
   import { loginWithGoogle, loginWithEmail, resetPassword, registerWithEmail, navigate } from '../lib/store';
+  import { storeSettings, loadStoreSettings } from '../lib/storefront';
   import Logo from '../lib/Logo.svelte';
 
   let mode = 'login'; // 'login' | 'forgot' | 'register'
@@ -10,6 +12,8 @@
   let error = '';
   let info = '';
   let loading = false;
+
+  onMount(() => { loadStoreSettings().catch(() => {}); });
 
   async function submit(e) {
     e.preventDefault();
@@ -37,35 +41,47 @@
     try { await loginWithGoogle(); }
     catch (err) { error = err.message; }
   }
+
+  // Fondo del panel visual: banner promocional con overlay oscuro + gradientes dorados.
+  // Si no hay banner, solo gradientes.
+  $: brandBg = $storeSettings?.banner_url
+    ? `background-image:linear-gradient(rgba(8,10,16,.72),rgba(8,10,16,.90)),url(${$storeSettings.banner_url}),radial-gradient(900px 500px at 80% -10%, rgba(212,166,74,.16), transparent 60%),radial-gradient(700px 480px at -10% 110%, rgba(212,166,74,.07), transparent 55%);background-size:cover,cover,auto,auto;background-position:center,center,center,center;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat`
+    : `background:radial-gradient(900px 500px at 80% -10%, rgba(212,166,74,.16), transparent 60%),radial-gradient(700px 480px at -10% 110%, rgba(212,166,74,.07), transparent 55%),linear-gradient(160deg,#0E1119 0%,#080A10 100%)`;
 </script>
 
 <div class="login-screen">
   <!-- Panel visual -->
-  <aside class="brand-panel">
+  <aside class="brand-panel" style={brandBg}>
+    <div class="brand-pattern"></div>
+    <div class="brand-glow"></div>
+
     <div class="brand-top">
-      <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS" width="44" height="44" />
+      <Logo alt={$storeSettings?.store_name || 'DAENERYS'} width="52" height="52" />
       <div class="brand-name-wrap">
-        <span class="brand-name">DAENERYS</span>
+        <span class="brand-name">{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'}</span>
         <span class="brand-name-sub">Fast Food &amp; Grill</span>
       </div>
     </div>
+
     <div class="brand-bottom">
-      <p class="tagline">El sabor que deja huella.</p>
+      <p class="tagline">{$storeSettings?.store_tagline || 'El sabor que deja huella.'}</p>
       <p class="brand-sub">Hamburguesas y burritos preparados para conquistar tu paladar. Descubre la experiencia Daenerys.</p>
       <div class="brand-divider"></div>
       <p class="brand-kicker">Plataforma de gestión y administración</p>
     </div>
-    <p class="tagline-mobile">El sabor que deja huella.</p>
+
+    <p class="tagline-mobile">{$storeSettings?.store_tagline || 'El sabor que deja huella.'}</p>
   </aside>
 
   <!-- Panel del formulario -->
   <main class="form-panel">
     <div class="form-card">
       <div class="login-brand">
-        <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS FAST FOOD & GRILL" />
-        <div class="login-org">DAENERYS FAST FOOD &amp; GRILL</div>
+        <Logo alt={$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'} width="130" />
+        <div class="login-org">{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'}</div>
         <div class="login-tagline">Plataforma de gestión y administración</div>
       </div>
+
       {#if mode === 'login'}
         <h1>Bienvenido a Daenerys</h1>
         <p class="muted">Gestiona tu negocio con una plataforma diseñada para crecer.</p>
@@ -135,12 +151,12 @@
 
       {#if mode === 'login'}
         <p class="note register-note">¿No tienes cuenta? <button type="button" class="link-btn" on:click={() => { mode = 'register'; error = ''; info = ''; }}>Regístrate</button></p>
-        <button type="button" class="submit-btn guest-btn" on:click={() => navigate('/tienda')} style="background:transparent;border:1px solid var(--border);color:var(--text);box-shadow:none">
+        <button type="button" class="submit-btn guest-btn" on:click={() => navigate('/tienda')}>
           Continuar como invitado
         </button>
       {/if}
 
-      <p class="note">DAENERYS FAST FOOD &amp; GRILL · Plataforma de gestión y administración</p>
+      <p class="note">{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'} · Plataforma de gestión y administración</p>
       <p class="note"><button type="button" class="link-btn" on:click={() => navigate('/')}>← Volver a la portada</button></p>
     </div>
   </main>
@@ -154,21 +170,16 @@
     background: #080A10;
   }
 
-  /* Panel de marca */
+  /* Panel visual */
   .brand-panel {
     position: relative;
-    background:
-      radial-gradient(900px 500px at 80% -10%, rgba(212, 166, 74, .16), transparent 60%),
-      radial-gradient(700px 480px at -10% 110%, rgba(212, 166, 74, .07), transparent 55%),
-      linear-gradient(160deg, #0E1119 0%, #080A10 100%);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 44px 52px;
+    padding: 48px 56px;
     overflow: hidden;
   }
-  .brand-panel::before {
-    content: '';
+  .brand-pattern {
     position: absolute;
     inset: 0;
     background-image:
@@ -178,8 +189,7 @@
     mask-image: radial-gradient(ellipse at 30% 50%, black 20%, transparent 75%);
     pointer-events: none;
   }
-  .brand-panel::after {
-    content: '';
+  .brand-glow {
     position: absolute;
     bottom: -120px;
     right: -80px;
@@ -192,7 +202,7 @@
   .brand-top {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     position: relative;
     z-index: 1;
   }
@@ -201,8 +211,9 @@
     font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
     font-weight: 700;
     letter-spacing: .18em;
-    font-size: 17px;
+    font-size: 15px;
     color: #F2D18A;
+    text-transform: uppercase;
   }
   .brand-name-sub {
     font-size: 10.5px;
@@ -212,7 +223,11 @@
     margin-top: 2px;
   }
   .tagline-mobile { display: none; }
-  .brand-bottom { max-width: 500px; position: relative; z-index: 1; }
+  .brand-bottom {
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+  }
   .tagline {
     color: #F7F5F0;
     font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -223,11 +238,11 @@
     letter-spacing: -.01em;
   }
   .brand-sub {
-    color: rgba(247, 245, 240, .72);
+    color: rgba(247, 245, 240, .78);
     font-size: 15.5px;
     line-height: 1.65;
     margin: 0;
-    max-width: 460px;
+    max-width: 480px;
   }
   .brand-divider {
     width: 64px;
@@ -249,7 +264,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 44px 28px;
+    padding: 48px 32px;
     background:
       radial-gradient(1100px 560px at 85% -12%, rgba(212, 166, 74, .10), transparent 60%),
       radial-gradient(800px 480px at -12% 112%, rgba(212, 166, 74, .05), transparent 55%),
@@ -257,16 +272,21 @@
   }
   .form-card {
     width: 100%;
-    max-width: 410px;
+    max-width: 420px;
     background: #0E1119;
     border: 1px solid #232838;
-    border-radius: 18px;
-    padding: 34px 30px 26px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+    border-radius: 20px;
+    padding: 36px 32px 28px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(212, 166, 74, .06);
+    animation: rise .5s ease both;
   }
-  .login-brand { text-align: center; margin-bottom: 24px; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .login-brand { text-align: center; margin-bottom: 26px; }
   .login-brand :global(.logo) {
-    width: 150px;
+    width: 130px;
     height: auto;
     margin: 0 auto 14px;
     border-radius: 18px;
@@ -439,6 +459,20 @@
   .submit-btn:active { transform: scale(.99); }
   .submit-btn:disabled { opacity: .55; cursor: not-allowed; }
 
+  .guest-btn {
+    background: transparent;
+    border: 1px solid #2A3040;
+    color: #F7F5F0;
+    box-shadow: none;
+    margin-top: 10px;
+  }
+  .guest-btn:hover {
+    border-color: #D4A64A;
+    background: rgba(212, 166, 74, .08);
+    box-shadow: none;
+    filter: none;
+  }
+
   .register-note { margin-top: 18px; }
   .register-note .link-btn { font-size: 13px; font-weight: 700; }
 
@@ -450,28 +484,23 @@
     line-height: 1.5;
   }
 
-  /* Móvil: una sola columna, imagen como encabezado */
+  /* Móvil: una sola columna, banner como encabezado compacto */
   @media (max-width: 900px) {
     .login-screen { grid-template-columns: 1fr; }
     .brand-panel {
-      min-height: 230px;
-      padding: 26px;
-      background:
-        radial-gradient(600px 300px at 80% -10%, rgba(212, 166, 74, .14), transparent 60%),
-        linear-gradient(160deg, #0E1119 0%, #080A10 100%);
+      min-height: 260px;
+      padding: 28px 24px;
+      justify-content: flex-end;
     }
-    .brand-bottom { display: none; }
-    .tagline-mobile {
-      display: block;
-      color: #F7F5F0;
-      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-      font-size: 24px;
-      font-weight: 700;
-      margin: 14px 0 0;
-      position: relative;
-      z-index: 1;
+    .brand-top { margin-bottom: 20px; }
+    .brand-bottom { max-width: 100%; }
+    .tagline {
+      font-size: 26px;
     }
-    .form-panel { padding: 30px 18px 48px; }
-    .form-card { padding: 28px 20px 22px; border-radius: 16px; }
+    .brand-sub { font-size: 13.5px; }
+    .brand-kicker { font-size: 10.5px; }
+    .tagline-mobile { display: none; }
+    .form-panel { padding: 32px 20px 48px; }
+    .form-card { padding: 28px 22px 24px; border-radius: 16px; }
   }
 </style>

@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import { route, user, sessionReady, passwordRecovery, logout, initAuth, onAuthChange, navigate } from './lib/store';
   import { api } from './lib/api';
+  import { loadStoreSettings } from './lib/storefront';
   import Login from './pages/Login.svelte';
   import Landing from './pages/Landing.svelte';
   import ResetPassword from './pages/ResetPassword.svelte';
@@ -81,6 +82,7 @@
   let todayStr = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   onMount(async () => {
+    loadStoreSettings().catch(() => {});
     const unsub = onAuthChange((event) => {
       // Tras login (incluido el retorno del OAuth, que vuelve a '/'),
       // llevar al usuario a su destino según su rol.
@@ -121,7 +123,7 @@
   <div class="layout">
     <aside class="sidebar">
       <div class="brand">
-        <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS" width="44" height="44" />
+        <Logo alt="DAENERYS" width="44" height="44" />
         <div>
           <div class="brand-name">DAENERYS</div>
           <div class="brand-sub">Fast Food &amp; Grill</div>
@@ -145,7 +147,7 @@
     <div class="main-wrap">
       <header class="topbar">
         <div class="topbar-left">
-          <Logo src="/images/daenerys-logo-horizontal-premium.svg" alt="DAENERYS FAST FOOD & GRILL" width="170" />
+          <Logo alt="DAENERYS FAST FOOD & GRILL" width="170" />
           <div class="topbar-copy">
             <div class="topbar-title">Gestión y administración</div>
             <div class="topbar-date muted">{todayStr}</div>

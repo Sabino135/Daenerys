@@ -40,11 +40,7 @@
 <div class="store-shell">
   <header class="store-header">
     <button class="store-brand" on:click={goStore}>
-      {#if $storeSettings?.logo_url}
-        <img class="store-logo" src={$storeSettings.logo_url} alt={$storeSettings.store_name || 'Tienda'} />
-      {:else}
-        <Logo src="/images/daenerys-logo-premium.svg" alt="Daenerys Fast Food & Grill" height="44" className="store-logo" />
-      {/if}
+      <Logo alt={$storeSettings?.store_name || 'Daenerys Fast Food & Grill'} height="44" className="store-logo" />
       <span class="store-brand-copy">
         <strong>{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'}</strong>
         <span>{$storeSettings?.store_tagline || 'El sabor que deja huella'}</span>

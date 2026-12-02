@@ -27,11 +27,7 @@
 <div class="landing" style={landingStyle}>
   <div class="landing-hero">
     <div class="landing-brand">
-      {#if $storeSettings?.logo_url}
-        <img class="landing-logo" src={$storeSettings.logo_url} alt={$storeSettings.store_name || 'Daenerys'} />
-      {:else}
-        <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS" width="72" height="72" />
-      {/if}
+      <Logo alt="DAENERYS" width="72" height="72" />
       <div class="landing-name">{$storeSettings?.store_name || 'DAENERYS'}</div>
       <div class="landing-sub">FAST FOOD &amp; GRILL</div>
     </div>
@@ -103,12 +99,10 @@
     to { opacity: 1; transform: translateY(0); }
   }
   .landing-brand { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .landing-logo {
+  .landing-brand :global(.logo) {
     width: 96px;
     height: 96px;
     border-radius: 22px;
-    background: #fff;
-    padding: 10px;
     box-shadow: 0 18px 50px rgba(212, 166, 74, .25);
   }
   .landing-name {

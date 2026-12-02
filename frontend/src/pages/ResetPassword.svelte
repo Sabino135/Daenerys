@@ -3,6 +3,7 @@
   import { supabase } from '../lib/supabase';
   import { completePasswordReset, passwordRecovery, navigate } from '../lib/store';
   import Logo from '../lib/Logo.svelte';
+  import { loadStoreSettings } from '../lib/storefront';
 
   let password = '';
   let confirm = '';
@@ -12,6 +13,7 @@
   let ready = false;
 
   onMount(async () => {
+    loadStoreSettings().catch(() => {});
     const { data } = await supabase.auth.getSession();
     ready = !!data.session;
   });
@@ -39,7 +41,7 @@
 <div class="reset-screen">
   <div class="reset-card card">
     <div class="reset-brand">
-      <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS FAST FOOD & GRILL" />
+      <Logo alt="DAENERYS FAST FOOD & GRILL" />
       <div class="reset-tagline">Daenerys Fast Food &amp; Grill</div>
     </div>
     <h1 class="page-title" style="margin:0 0 6px">Nueva contraseña</h1>

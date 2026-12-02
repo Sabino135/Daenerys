@@ -4,7 +4,7 @@
 
 <footer class="app-footer">
   <div class="footer-inner">
-    <Logo src="/images/daenerys-logo-premium.svg" alt="DAENERYS FAST FOOD & GRILL" width="56" height="56" />
+    <Logo alt="DAENERYS FAST FOOD & GRILL" width="56" height="56" />
     <div class="footer-text">
       <div class="footer-brand">DAENERYS FAST FOOD &amp; GRILL</div>
       <div class="footer-tag">Plataforma de gestión y administración</div>
