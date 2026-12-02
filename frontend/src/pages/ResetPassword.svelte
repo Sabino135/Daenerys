@@ -99,7 +99,7 @@
     padding: 28px;
   }
   .reset-brand { text-align: center; margin-bottom: 22px; }
-  .reset-brand :global(.logo) { width: 170px; max-width: 80%; margin: 0 auto 10px; border-radius: 16px; }
+  .reset-card .reset-brand :global(.logo) { width: auto; height: auto; max-width: min(170px, 80%); max-height: 72px; margin: 0 auto 10px; border-radius: 16px; }
   .reset-tagline {
     color: #F2D18A;
     font-size: 11px;

@@ -99,9 +99,11 @@
     to { opacity: 1; transform: translateY(0); }
   }
   .landing-brand { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .landing-brand :global(.logo) {
-    width: 96px;
-    height: 96px;
+  .landing-hero .landing-brand :global(.logo) {
+    width: auto;
+    height: auto;
+    max-width: 96px;
+    max-height: 96px;
     border-radius: 22px;
     box-shadow: 0 18px 50px rgba(212, 166, 74, .25);
   }

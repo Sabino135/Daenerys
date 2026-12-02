@@ -27,9 +27,11 @@
     max-width: 1200px;
     margin: 0 auto;
   }
-  .footer-inner :global(.logo) {
-    width: 56px;
-    height: 56px;
+  .app-footer .footer-inner :global(.logo) {
+    width: auto;
+    height: auto;
+    max-width: 56px;
+    max-height: 56px;
     object-fit: contain;
   }
   .footer-text { text-align: left; }
@@ -47,7 +49,7 @@
   @media (max-width: 900px) {
     .app-footer { padding: 12px 16px; }
     .footer-inner { flex-direction: column; gap: 6px; text-align: center; }
-    .footer-inner :global(.logo) { width: 44px; height: 44px; }
+    .app-footer .footer-inner :global(.logo) { max-width: 44px; max-height: 44px; }
     .footer-text { text-align: center; }
   }
 </style>

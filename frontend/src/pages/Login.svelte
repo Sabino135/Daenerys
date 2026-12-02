@@ -285,9 +285,11 @@
     to { opacity: 1; transform: translateY(0); }
   }
   .login-brand { text-align: center; margin-bottom: 26px; }
-  .login-brand :global(.logo) {
-    width: 130px;
+  .form-card .login-brand :global(.logo) {
+    width: auto;
     height: auto;
+    max-width: 170px;
+    max-height: 72px;
     margin: 0 auto 14px;
     border-radius: 18px;
     box-shadow: 0 14px 40px rgba(212, 166, 74, .22);
