@@ -50,6 +50,7 @@
       </span>
     </button>
     <nav class="store-nav">
+      <button class="secondary" on:click={() => navigate('/')}>Portada</button>
       <button class="secondary" on:click={goStore}>Menú</button>
       <button class="secondary" on:click={() => navigate('/tienda/checkout')}>
         Carrito {#if $cartCount > 0}<span class="badge ok" style="margin-left:4px">{$cartCount}</span>{/if}

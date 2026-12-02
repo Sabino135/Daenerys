@@ -135,10 +135,13 @@
 
       {#if mode === 'login'}
         <p class="note register-note">¿No tienes cuenta? <button type="button" class="link-btn" on:click={() => { mode = 'register'; error = ''; info = ''; }}>Regístrate</button></p>
+        <button type="button" class="submit-btn guest-btn" on:click={() => navigate('/tienda')} style="background:transparent;border:1px solid var(--border);color:var(--text);box-shadow:none">
+          Continuar como invitado
+        </button>
       {/if}
 
       <p class="note">DAENERYS FAST FOOD &amp; GRILL · Plataforma de gestión y administración</p>
-      <p class="note"><button type="button" class="link-btn" on:click={() => navigate('/tienda')}>¿Solo quieres ver el menú? Visitar la tienda →</button></p>
+      <p class="note"><button type="button" class="link-btn" on:click={() => navigate('/')}>← Volver a la portada</button></p>
     </div>
   </main>
 </div>

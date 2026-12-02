@@ -16,6 +16,7 @@
   };
 
   function imgFor(p) {
+    if (p.image_url) return p.image_url;
     const n = (p.name || '').toLowerCase();
     if (n.includes('carne asada')) return IMGS.steak;
     if (n.includes('combo')) return IMGS.combo;

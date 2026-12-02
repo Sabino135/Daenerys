@@ -86,7 +86,8 @@ La autenticación la maneja **Supabase Auth** (Google OAuth + email/password):
 
 ## Funcionalidades
 
-- **Tienda online pública:** `/` y `/tienda` muestran el catálogo con búsqueda, categorías, carrito, checkout (entrega/recoger), pago en efectivo/transferencia/Mercado Pago, rastreo de pedido y cuenta de cliente (`/tienda/cuenta`).
+- **Flujo de entrada:** `/` muestra la portada oficial de la marca; "Entrar a Daenerys" lleva a `/login` (acceso del personal) y "Continuar como invitado" permite comprar sin cuenta. La tienda vive en `/tienda`.
+- **Tienda online pública:** `/tienda` muestra el catálogo con búsqueda, categorías, carrito, checkout (entrega/recoger), pago en efectivo/transferencia/Mercado Pago, rastreo de pedido (`/pedido`, `/pedido/:id`) y cuenta de cliente (`/tienda/cuenta`).
 - **WhatsApp:** botón flotante y botones de contacto en tienda, checkout, rastreo de pedidos, clientes y pedidos del panel (se configura en `store_settings.whatsapp` o `phone`).
 - **POS:** catálogo por categorías, ticket, pagos (efectivo/tarjeta/transferencia), cálculo, cambio.
 - **Inventario automático:** cada venta descuenta ingredientes según las recetas; cancelación reintegra stock; alertas de stock mínimo; movimientos auditables; ajustes manuales.

@@ -4,6 +4,7 @@
   import { route, user, sessionReady, passwordRecovery, logout, initAuth, onAuthChange, navigate } from './lib/store';
   import { api } from './lib/api';
   import Login from './pages/Login.svelte';
+  import Landing from './pages/Landing.svelte';
   import ResetPassword from './pages/ResetPassword.svelte';
   import Dashboard from './pages/Dashboard.svelte';
   import POS from './pages/POS.svelte';
@@ -62,11 +63,12 @@
   $: current = $route.split('?')[0] || '/';
   $: isStaff = !!$user && $user.role !== 'cliente';
   $: isCustomer = $user?.role === 'cliente';
-  // La tienda online y el rastreo de pedidos son públicos. '/' muestra la
-  // tienda directamente; el acceso del personal es /login.
-  $: isPublicStore = current === '/' || current.startsWith('/tienda') || current.startsWith('/pedido') || (isCustomer && current !== '/');
+  // La portada (/) es la entrada pública oficial; la tienda vive en
+  // /tienda y el rastreo en /pedido/*. El acceso del personal es /login.
+  $: isLanding = current === '/';
+  $: isPublicStore = current.startsWith('/tienda') || current.startsWith('/pedido') || (isCustomer && current !== '/');
   $: Page = pages[current] || Dashboard;
-  $: isLogin = current === '/login' || current === '/';
+  $: isLogin = current === '/login';
   $: loggedIn = !!$user;
   $: role = $user?.role || 'cajero';
   // Secciones exclusivas del administrador: aunque un empleado escriba la
@@ -80,16 +82,20 @@
 
   onMount(async () => {
     const unsub = onAuthChange((event) => {
-      if (event === 'SIGNED_IN' && isLogin) navigate($user?.role === 'cliente' ? '/tienda' : '/dashboard');
+      // Tras login (incluido el retorno del OAuth, que vuelve a '/'),
+      // llevar al usuario a su destino según su rol.
+      if (event === 'SIGNED_IN' && (isLogin || current === '/')) {
+        navigate($user?.role === 'cliente' ? '/tienda' : '/dashboard');
+      }
       // Al cerrar sesión se vuelve a la portada pública de la tienda;
       // el personal puede entrar al panel desde "Acceso personal".
       if (event === 'SIGNED_OUT' && !isLogin) navigate('/');
     });
     await initAuth();
-    if ($user?.role === 'cliente' && !current.startsWith('/tienda') && !current.startsWith('/pedido')) navigate('/tienda');
-    if ($user && $user.role !== 'cliente' && (isLogin || current === '/')) navigate('/dashboard');
-    if (!$user && !isLogin && current !== '/' && !isPublicStore) navigate('/login');
-    if ($user && $user.role !== 'cliente' && !isPublicStore) loadAlerts();
+    if ($user?.role === 'cliente' && current !== '/' && !current.startsWith('/tienda') && !current.startsWith('/pedido')) navigate('/tienda');
+    if ($user && $user.role !== 'cliente' && isLogin) navigate('/dashboard');
+    if (!$user && !isLogin && !isLanding && !isPublicStore) navigate('/login');
+    if ($user && $user.role !== 'cliente' && !isLanding && !isPublicStore) loadAlerts();
     return unsub;
   });
 
@@ -105,6 +111,8 @@
   <div class="login-wrap muted">Cargando…</div>
 {:else if $passwordRecovery}
   <ResetPassword />
+{:else if isLanding}
+  <Landing />
 {:else if isPublicStore}
   <StoreApp />
 {:else if isLogin || !loggedIn}
