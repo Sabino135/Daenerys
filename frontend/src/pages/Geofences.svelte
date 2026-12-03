@@ -3,6 +3,7 @@
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { api, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
 
   const COLORS = ['#f97316', '#3b82f6', '#22c55e', '#ef4444', '#a855f7', '#eab308'];
 
@@ -58,6 +59,26 @@
 
   const toLL = p => [p[0], p[1]]; // geometry guarda [lat,lng]
 
+  // Ciudad Juárez, Chihuahua — centro por defecto del mapa de geocercas.
+  const JUAREZ = { center: [31.6904, -106.4245], zoom: 13 };
+  const VIEW_KEY = 'daenerys.geofences.mapview';
+  let restoredView = false;
+
+  function savedView() {
+    try {
+      const v = JSON.parse(localStorage.getItem(VIEW_KEY) || 'null');
+      if (Array.isArray(v) && v.length === 3 && v.every(Number.isFinite)) return v;
+    } catch { /* sin vista guardada */ }
+    return null;
+  }
+
+  function persistView() {
+    try {
+      const c = map.getCenter();
+      localStorage.setItem(VIEW_KEY, JSON.stringify([c.lat, c.lng, map.getZoom()]));
+    } catch { /* almacenamiento no disponible */ }
+  }
+
   function distanceM(a, b) {
     const R = 6371000;
     const toRad = d => (d * Math.PI) / 180;
@@ -99,7 +120,9 @@
     try {
       rows = await api('/geofences?active=true');
       renderShapes();
-      fitAll();
+      // Si el usuario ya tenía una vista guardada, se respeta; si no,
+      // encuadramos las geocercas (o se queda en Ciudad Juárez).
+      if (!restoredView) fitAll();
     } catch (e) { error = e.message; }
     loading = false;
   }
@@ -433,13 +456,53 @@
     setMode('none');
   }
 
+  // Exportaciones CSV: geocercas registradas e historial de eventos.
+  function exportGeofences() {
+    if (!rows.length) return;
+    downloadCSV(
+      csvFilename('geocercas'),
+      ['Nombre', 'Tipo', 'Detalle', 'Color', 'Activa', 'Alta'],
+      rows.map(g => [
+        g.name || '',
+        g.kind === 'circle' ? 'Círculo' : 'Polígono',
+        g.kind === 'circle'
+          ? `Radio ${Math.round(g.geometry?.radius_m || 0)} m · centro ${g.geometry?.center?.join(', ') || ''}`
+          : `${(g.geometry?.points || []).length} vértices`,
+        g.color || '',
+        g.active === false ? 'No' : 'Sí',
+        g.created_at || ''
+      ])
+    );
+  }
+
+  function exportEvents() {
+    if (!events.length) return;
+    downloadCSV(
+      csvFilename('eventos-geocercas'),
+      ['Fecha', 'Geocerca', 'Usuario', 'Email', 'Evento', 'Latitud', 'Longitud', 'Precisión (m)'],
+      events.map(e => [
+        e.created_at || '',
+        e.geofence?.name || '',
+        e.user?.name || '',
+        e.user?.email || '',
+        e.event_type === 'enter' ? 'Entrada' : 'Salida',
+        e.latitude ?? '',
+        e.longitude ?? '',
+        e.accuracy_m ?? ''
+      ])
+    );
+  }
+
   onMount(() => {
-    map = L.map('map').setView([19.4326, -99.1332], 12); // Ciudad de México por defecto
+    const view = savedView();
+    restoredView = !!view;
+    map = L.map('map').setView(view ? [view[0], view[1]] : JUAREZ.center, view ? view[2] : JUAREZ.zoom);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap'
     }).addTo(map);
     map.on('click', onMapClick);
+    map.on('moveend', persistView);
     load().finally(() => {
       loadEvents();
       startTracking();
@@ -541,6 +604,10 @@
     {/if}
 
     <div class="card" style="overflow-x:auto">
+      <div class="flex" style="justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Geocercas registradas</h3>
+        <button class="secondary" style="padding:4px 10px;font-size:12px" on:click={exportGeofences} disabled={!rows.length}>Exportar CSV</button>
+      </div>
       {#if loading}<p class="muted">Cargando…</p>
       {:else if rows.length === 0}<p class="muted">Sin geocercas. Dibuja una en el mapa para empezar.</p>
       {:else}
@@ -581,6 +648,7 @@
     <button class="secondary" on:click={loadEvents} disabled={eventsLoading}>
       {eventsLoading ? 'Cargando…' : 'Actualizar'}
     </button>
+    <button class="secondary" on:click={exportEvents} disabled={!events.length}>Exportar CSV</button>
   </div>
 
   {#if eventsLoading && events.length === 0}<p class="muted">Cargando eventos…</p>

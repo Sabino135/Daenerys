@@ -1,5 +1,5 @@
--- ============================================================
--- SISTEMA IA - POS / Administración
+-- ===========================================================
+-- Daenerys - POS / Administración
 -- Ejecutar en el SQL Editor de Supabase
 -- ============================================================
 
@@ -212,7 +212,7 @@ alter table users add constraint users_role_check
 create table if not exists store_settings (
   id integer primary key default 1 check (id = 1),
   store_name text not null default 'Daenerys',
-  store_tagline text not null default 'Hamburguesas · Burritos · Carne asada',
+  store_tagline text not null default 'La reyna del sabor',
   logo_url text,
   phone text,
   whatsapp text,
@@ -655,3 +655,27 @@ create policy "store-assets admin update" on storage.objects
 create policy "store-assets admin delete" on storage.objects
   for delete to authenticated
   using (bucket_id = 'store-assets' and public.jwt_is_admin());
+
+-- ============================================================
+-- MIGRACIÓN 0007 — Auditoría de accesos (login/logout/sesiones)
+-- Registra quién entró y salió, cuándo y desde qué dispositivo.
+-- NUNCA guarda contraseñas ni datos de autenticación.
+-- ============================================================
+create table if not exists access_log (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references users(id) on delete set null,
+  user_email text,
+  user_name text,
+  account_type text not null default 'unknown'
+    check (account_type in ('staff','customer','unknown')),
+  role text,
+  event text not null
+    check (event in ('login','logout','session_end','session_expired')),
+  user_agent text,
+  ip text,
+  created_at timestamptz not null default now()
+);
+alter table access_log enable row level security;
+create index if not exists idx_access_log_created on access_log(created_at desc);
+create index if not exists idx_access_log_user on access_log(user_id, created_at desc);
+create index if not exists idx_access_log_event on access_log(event);

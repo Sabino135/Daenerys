@@ -4,6 +4,10 @@
   import { storeSettings, loadStoreSettings } from '../lib/storefront';
   import Logo from '../lib/Logo.svelte';
 
+  // 'staff' = acceso del personal (/login) · 'client' = acceso de clientes (/login-cliente)
+  export let audience = 'staff';
+  $: isClient = audience === 'client';
+
   let mode = 'login'; // 'login' | 'forgot' | 'register'
   let name = '';
   let email = '';
@@ -20,7 +24,7 @@
     loading = true; error = ''; info = '';
     try {
       if (mode === 'login') {
-        await loginWithEmail(email, password);
+        await loginWithEmail(email, password, audience);
       } else if (mode === 'register') {
         const data = await registerWithEmail(name, email, password);
         if (!data.session) {
@@ -65,9 +69,15 @@
 
     <div class="brand-bottom">
       <p class="tagline">{$storeSettings?.store_tagline || 'El sabor que deja huella.'}</p>
-      <p class="brand-sub">Hamburguesas y burritos preparados para conquistar tu paladar. Descubre la experiencia Daenerys.</p>
-      <div class="brand-divider"></div>
-      <p class="brand-kicker">Plataforma de gestión y administración</p>
+      {#if isClient}
+        <p class="brand-sub">Accede a tu cuenta, realiza tus pedidos y disfruta de una experiencia sencilla y segura.</p>
+        <div class="brand-divider"></div>
+        <p class="brand-kicker">Tienda en línea · Pedidos a domicilio o para recoger</p>
+      {:else}
+        <p class="brand-sub">Hamburguesas y burritos preparados para conquistar tu paladar. Descubre la experiencia Daenerys.</p>
+        <div class="brand-divider"></div>
+        <p class="brand-kicker">Plataforma de gestión y administración</p>
+      {/if}
     </div>
 
     <p class="tagline-mobile">{$storeSettings?.store_tagline || 'El sabor que deja huella.'}</p>
@@ -79,15 +89,20 @@
       <div class="login-brand">
         <Logo alt={$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'} width="130" />
         <div class="login-org">{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'}</div>
-        <div class="login-tagline">Plataforma de gestión y administración</div>
+        <div class="login-tagline">{isClient ? 'Tienda en línea' : 'Plataforma de gestión y administración'}</div>
       </div>
 
       {#if mode === 'login'}
-        <h1>Bienvenido a Daenerys</h1>
-        <p class="muted">Gestiona tu negocio con una plataforma diseñada para crecer.</p>
+        {#if isClient}
+          <h1>Bienvenido a DAENERYS.</h1>
+          <p class="muted">Accede a tu cuenta, realiza tus pedidos y disfruta de una experiencia sencilla y segura.</p>
+        {:else}
+          <h1>Gestiona tu negocio</h1>
+          <p class="muted">con una plataforma diseñada para crecer.</p>
+        {/if}
       {:else if mode === 'register'}
         <h1>Crear cuenta</h1>
-        <p class="muted">Crea tu cuenta. El personal del negocio es dado de alta por un administrador.</p>
+        <p class="muted">{isClient ? 'Crea tu cuenta para pedir en línea y seguir tus pedidos.' : 'Crea tu cuenta. El personal del negocio es dado de alta por un administrador.'}</p>
       {:else}
         <h1>Recuperar contraseña</h1>
         <p class="muted">Ingresa tu correo y te enviaremos un enlace para restablecerla.</p>
@@ -156,7 +171,12 @@
         </button>
       {/if}
 
-      <p class="note">{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'} · Plataforma de gestión y administración</p>
+      <p class="note">{$storeSettings?.store_name || 'DAENERYS FAST FOOD & GRILL'} · {isClient ? 'Tienda en línea' : 'Plataforma de gestión y administración'}</p>
+      {#if isClient}
+        <p class="note"><button type="button" class="link-btn" on:click={() => navigate('/login')}>¿Eres parte del equipo? Acceso personal →</button></p>
+      {:else}
+        <p class="note"><button type="button" class="link-btn" on:click={() => navigate('/login-cliente')}>¿Eres cliente? Entra a DAENERYS →</button></p>
+      {/if}
       <p class="note"><button type="button" class="link-btn" on:click={() => navigate('/')}>← Volver a la portada</button></p>
     </div>
   </main>

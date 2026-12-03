@@ -3,6 +3,7 @@
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { api, fmtMoney } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
 
   let zones = [];
   let loading = true;
@@ -22,6 +23,26 @@
   let saving = false;
 
   const toLL = p => [p[0], p[1]];
+
+  // Ciudad Juárez, Chihuahua — centro por defecto del mapa de zonas.
+  const JUAREZ = { center: [31.6904, -106.4245], zoom: 13 };
+  const VIEW_KEY = 'daenerys.deliveryzones.mapview';
+  let restoredView = false;
+
+  function savedView() {
+    try {
+      const v = JSON.parse(localStorage.getItem(VIEW_KEY) || 'null');
+      if (Array.isArray(v) && v.length === 3 && v.every(Number.isFinite)) return v;
+    } catch { /* sin vista guardada */ }
+    return null;
+  }
+
+  function persistView() {
+    try {
+      const c = map.getCenter();
+      localStorage.setItem(VIEW_KEY, JSON.stringify([c.lat, c.lng, map.getZoom()]));
+    } catch { /* almacenamiento no disponible */ }
+  }
 
   function shapeOf(z) {
     const pts = z.geometry?.points || [];
@@ -46,6 +67,7 @@
     try {
       zones = await api('/delivery-zones');
       renderShapes();
+      if (!restoredView && zones.length) fitAll();
     } catch (e) { error = e.message; }
     loading = false;
   }
@@ -113,13 +135,41 @@
     catch (e) { error = e.message; }
   }
 
+  function fitAll() {
+    if (!map) return;
+    const bounds = L.latLngBounds([]);
+    for (const z of zones) {
+      const s = shapeOf(z);
+      if (s) bounds.extend(s.getBounds());
+    }
+    if (bounds.isValid()) map.fitBounds(bounds.pad(0.3));
+  }
+
+  function exportCSV() {
+    if (!zones.length) return;
+    downloadCSV(
+      csvFilename('zonas-entrega'),
+      ['Zona', 'Tarifa de envío', 'Vértices', 'Estado', 'Alta'],
+      zones.map(z => [
+        z.name || '',
+        Number(z.delivery_fee || 0),
+        (z.geometry?.points || []).length,
+        z.active ? 'Activa' : 'Inactiva',
+        z.created_at || ''
+      ])
+    );
+  }
+
   onMount(() => {
-    map = L.map('zones-map').setView([19.4326, -99.1332], 12);
+    const view = savedView();
+    restoredView = !!view;
+    map = L.map('zones-map').setView(view ? [view[0], view[1]] : JUAREZ.center, view ? view[2] : JUAREZ.zoom);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap'
     }).addTo(map);
     map.on('click', onMapClick);
+    map.on('moveend', persistView);
     load();
     return () => { map?.off('click', onMapClick); map?.remove(); };
   });
@@ -162,6 +212,10 @@
 </div>
 
 <div class="card" style="overflow-x:auto">
+  <div class="flex" style="justify-content:space-between;align-items:center">
+    <h3 style="margin:0">Zonas registradas</h3>
+    <button class="secondary" style="padding:4px 10px;font-size:12px" on:click={exportCSV} disabled={!zones.length}>Exportar CSV</button>
+  </div>
   {#if loading}<p class="muted">Cargando…</p>
   {:else if zones.length === 0}<p class="muted">Sin zonas configuradas. Se aplicará la tarifa plana de entrega.</p>
   {:else}

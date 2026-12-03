@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api, fmtMoney, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
 
   let sales = [];
   let error = '';
@@ -29,6 +30,31 @@
     catch (e) { error = e.message; }
   }
 
+  const PAY_LABELS = { cash: 'Efectivo', card: 'Tarjeta', transfer: 'Transferencia' };
+  const STATUS_LABELS = { completed: 'Completada', cancelled: 'Cancelada', pending: 'Pendiente' };
+
+  // Exporta las ventas del rango/filtros actualmente aplicados.
+  function exportCSV() {
+    if (!sales.length) return;
+    downloadCSV(
+      csvFilename('ventas'),
+      ['Fecha', 'Venta', 'Cliente', 'Vendedor', 'Ítems', 'Subtotal', 'IVA', 'Total', 'Método de pago', 'Estado', 'Origen'],
+      sales.map(s => [
+        s.created_at || '',
+        s.id?.slice(0, 8) || '',
+        s.customers?.name || 'Mostrador',
+        s.users?.name || '',
+        (s.sale_items || []).reduce((a, i) => a + Number(i.quantity || 0), 0),
+        Number(s.subtotal || 0),
+        Number(s.tax || 0),
+        Number(s.total || 0),
+        PAY_LABELS[s.payment_method] || s.payment_method || '',
+        STATUS_LABELS[s.status] || s.status || '',
+        s.source === 'web' ? 'Tienda web' : 'POS'
+      ])
+    );
+  }
+
   onMount(load);
 </script>
 
@@ -39,6 +65,7 @@
   <label style="margin:0">Desde <input type="date" bind:value={from} style="width:auto;display:inline-block" /></label>
   <label style="margin:0">Hasta <input type="date" bind:value={to} style="width:auto;display:inline-block" /></label>
   <button class="secondary" on:click={load}>Filtrar</button>
+  <button class="secondary" on:click={exportCSV} disabled={!sales.length} title="Descargar las ventas del rango aplicado en CSV">Exportar CSV</button>
 </div>
 
 <div class="grid cols-2">

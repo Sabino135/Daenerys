@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api, fmtMoney, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
   import { user } from '../lib/store';
   import { supabase } from '../lib/supabase';
   import WhatsAppButton from '../lib/WhatsAppButton.svelte';
@@ -101,6 +102,35 @@
     } catch (e) { error = e.message; }
   }
 
+  // Exporta los pedidos con los filtros actualmente aplicados.
+  function exportCSV() {
+    if (!orders.length) return;
+    downloadCSV(
+      csvFilename('pedidos-web'),
+      ['Pedido', 'Fecha', 'Cliente', 'Teléfono', 'Email', 'Entrega', 'Dirección', 'Notas de entrega',
+       'Productos', 'Método de pago', 'Estado del pedido', 'Estado del pago',
+       'Subtotal', 'Envío', 'IVA', 'Total'],
+      orders.map(o => [
+        o.order_number ?? o.id.slice(0, 8),
+        o.created_at || '',
+        o.customer_name || '',
+        o.customer_phone || '',
+        o.customer_email || '',
+        DELIVERY[o.delivery_method] || o.delivery_method || '',
+        o.delivery_method === 'delivery' ? (o.delivery_address || '') : 'Recoger en tienda',
+        o.delivery_notes || '',
+        (o.order_items || []).map(i => `${i.quantity} x ${i.name}`).join('; '),
+        PAY_METHOD[o.payment_method] || o.payment_method || '',
+        ORDER_STATUS[o.status] || o.status || '',
+        PAY_STATUS[o.payment_status] || o.payment_status || '',
+        Number(o.subtotal || 0),
+        Number(o.delivery_fee || 0),
+        Number(o.tax || 0),
+        Number(o.total || 0)
+      ])
+    );
+  }
+
   // Realtime: recarga la lista cuando llega un pedido nuevo o cambia
   // el estado de uno existente. Requiere la migración 0006; si no está
   // aplicada, el canal simplemente no recibe eventos y todo sigue igual.
@@ -139,6 +169,7 @@
   <input placeholder="Cliente o teléfono…" bind:value={fQ} on:keydown={(e) => e.key === 'Enter' && load()} style="width:200px" />
   <button class="secondary" on:click={load}>Filtrar</button>
   <button class="secondary" on:click={load} title="Recargar pedidos">↻ Actualizar</button>
+  <button class="secondary" on:click={exportCSV} disabled={!orders.length} title="Descargar los pedidos filtrados en CSV">Exportar CSV</button>
 </div>
 
 <div class="grid cols-2">

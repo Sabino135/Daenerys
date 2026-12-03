@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api, fmtMoney, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
   import { user } from '../lib/store';
   import WhatsAppButton from '../lib/WhatsAppButton.svelte';
 
@@ -75,6 +76,15 @@
     } catch (e) { error = e.message; }
   }
 
+  function exportCSV() {
+    if (!customers.length) return;
+    downloadCSV(
+      csvFilename('clientes'),
+      ['Cliente', 'Teléfono', 'Email', 'Dirección', 'Estado', 'Alta'],
+      customers.map(c => [c.name, c.phone || '', c.email || '', c.address || '', c.active ? 'Activo' : 'Inactivo', c.created_at || ''])
+    );
+  }
+
   async function showHistory(c) {
     historyFor = c;
     sales = []; orders = [];
@@ -98,6 +108,7 @@
   <h2 class="page-title" style="margin:0;flex:1">Clientes</h2>
   <input placeholder="Buscar…" bind:value={search} on:keydown={(e) => e.key === 'Enter' && load()} style="width:220px" />
   <button class="secondary" on:click={load}>Buscar</button>
+  <button class="secondary" on:click={exportCSV} disabled={!customers.length} title="Descargar el listado actual en CSV">Exportar CSV</button>
   {#if canWrite}<button on:click={startNew}>+ Nuevo</button>{/if}
 </div>
 

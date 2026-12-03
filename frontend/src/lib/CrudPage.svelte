@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api, fmtMoney, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from './csv';
   import { supabase } from './supabase';
   import { user } from './store';
 
@@ -60,6 +61,22 @@
 
   function getVal(row, key) {
     return key.split('.').reduce((o, k) => o?.[k], row);
+  }
+
+  // Exporta el listado actual (ya filtrado por la búsqueda) a CSV.
+  function exportCSV() {
+    if (!rows.length) return;
+    const cell = (row, c) => {
+      const v = getVal(row, c.key);
+      if (c.money) return v == null ? '' : Number(v);
+      if (c.badge) return v ? 'Activo' : 'Inactivo';
+      return v ?? '';
+    };
+    downloadCSV(
+      csvFilename(title),
+      columns.map(c => c.label),
+      rows.map(r => columns.map(c => cell(r, c)))
+    );
   }
 
   function startNew() {
@@ -144,6 +161,7 @@
   <h2 class="page-title" style="margin:0;flex:1">{title}</h2>
   <input placeholder="Buscar…" bind:value={search} on:keydown={(e) => e.key === 'Enter' && load()} style="width:220px" />
   <button class="secondary" on:click={load}>Buscar</button>
+  <button class="secondary" on:click={exportCSV} disabled={!rows.length} title="Descargar el listado actual en CSV">Exportar CSV</button>
   <button on:click={startNew}>+ Nuevo</button>
 </div>
 

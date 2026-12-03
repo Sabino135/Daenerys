@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api, fmtMoney, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
   import CrudPage from '../lib/CrudPage.svelte';
 
   let tab = 'stock';
@@ -82,6 +83,34 @@
     catch (e) { error = e.message; }
   }
 
+  // Exporta CSV del tab activo (existencias, recetas o movimientos).
+  function exportCSV() {
+    if (tab === 'stock') {
+      downloadCSV(
+        csvFilename('inventario-existencias'),
+        ['Ingrediente', 'Unidad', 'Stock', 'Stock mínimo', 'Costo unitario', 'Valor en existencia', 'Alerta'],
+        stock.map(i => [
+          i.name, i.unit, Number(i.stock || 0), i.min_stock ?? '',
+          Number(i.cost_per_unit || 0),
+          Math.round(Number(i.stock || 0) * Number(i.cost_per_unit || 0) * 100) / 100,
+          i.min_stock != null && i.stock <= i.min_stock ? 'Sí' : 'No'
+        ])
+      );
+    } else if (tab === 'recipes') {
+      downloadCSV(
+        csvFilename('recetas'),
+        ['Producto', 'Ingrediente', 'Unidad', 'Cantidad por unidad'],
+        recipes.map(r => [r.products?.name || '', r.ingredients?.name || '', r.ingredients?.unit || '', Number(r.quantity || 0)])
+      );
+    } else if (tab === 'movements') {
+      downloadCSV(
+        csvFilename('movimientos-inventario'),
+        ['Fecha', 'Ingrediente', 'Cantidad', 'Tipo', 'Motivo'],
+        movements.map(m => [m.created_at || '', m.ingredients?.name || '', Number(m.quantity || 0), m.type || '', m.reason || ''])
+      );
+    }
+  }
+
   onMount(load);
 </script>
 
@@ -100,6 +129,9 @@
   <button class:active={tab === 'recipes'} class="secondary" on:click={() => tab = 'recipes'}>Recetas</button>
   <button class:active={tab === 'movements'} class="secondary" on:click={() => tab = 'movements'}>Movimientos</button>
   <button class:active={tab === 'adjust'} class="secondary" on:click={() => tab = 'adjust'}>Ajuste manual</button>
+  <button class="secondary" style="margin-left:auto" on:click={exportCSV}
+    disabled={(tab === 'stock' && !stock.length) || (tab === 'recipes' && !recipes.length) || (tab === 'movements' && !movements.length)}
+    title="Descargar el listado del tab actual en CSV">Exportar CSV</button>
 </div>
 
 {#if tab === 'stock'}

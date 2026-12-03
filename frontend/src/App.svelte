@@ -19,6 +19,7 @@
   import Expenses from './pages/Expenses.svelte';
   import Reports from './pages/Reports.svelte';
   import Users from './pages/Users.svelte';
+import AccessLog from './pages/AccessLog.svelte';
   import Settings from './pages/Settings.svelte';
   import Geofences from './pages/Geofences.svelte';
   import Footer from './lib/Footer.svelte';
@@ -26,6 +27,7 @@
 
   const pages = {
     '/login': Login,
+    '/login-cliente': Login,
     '/dashboard': Dashboard,
     '/pos': POS,
     '/sales': Sales,
@@ -37,6 +39,7 @@
     '/expenses': Expenses,
     '/reports': Reports,
     '/users': Users,
+    '/access': AccessLog,
     '/settings': Settings,
     '/geofences': Geofences
   };
@@ -54,6 +57,7 @@
     { path: '/customers', label: 'Clientes', icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', roles: ['admin', 'cajero'] },
     { path: '/expenses', label: 'Gastos', icon: 'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6', roles: ['admin'] },
     { path: '/reports', label: 'Reportes', icon: 'M3 3v18h18M7 14l4-4 4 3 5-6', roles: ['admin', 'inventario'] },
+    { path: '/access', label: 'Accesos', icon: 'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4', roles: ['admin'] },
     { path: '/users', label: 'Usuarios y permisos', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', roles: ['admin'] },
     { path: '/geofences', label: 'Geocercas', icon: 'M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', roles: null },
     { path: '/settings', label: 'Configuración', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z', roles: ['admin'] }
@@ -65,16 +69,18 @@
   $: isStaff = !!$user && $user.role !== 'cliente';
   $: isCustomer = $user?.role === 'cliente';
   // La portada (/) es la entrada pública oficial; la tienda vive en
-  // /tienda y el rastreo en /pedido/*. El acceso del personal es /login.
+  // /tienda y el rastreo en /pedido/*. El acceso del personal es /login
+  // y el de clientes /login-cliente.
   $: isLanding = current === '/';
   $: isPublicStore = current.startsWith('/tienda') || current.startsWith('/pedido') || (isCustomer && current !== '/');
   $: Page = pages[current] || Dashboard;
-  $: isLogin = current === '/login';
+  $: isLogin = current === '/login' || current === '/login-cliente';
+  $: loginAudience = current === '/login-cliente' ? 'client' : 'staff';
   $: loggedIn = !!$user;
   $: role = $user?.role || 'cajero';
   // Secciones exclusivas del administrador: aunque un empleado escriba la
   // URL a mano, no puede ver ni intentar modificar la configuración.
-  const ADMIN_ONLY = ['/settings', '/users'];
+  const ADMIN_ONLY = ['/settings', '/users', '/access'];
   $: forbiddenRoute = !!$user && ADMIN_ONLY.includes(current) && role !== 'admin';
   $: visibleNav = NAV.filter(n => !n.roles || n.roles.includes(role));
 
@@ -118,7 +124,7 @@
 {:else if isPublicStore}
   <StoreApp />
 {:else if isLogin || !loggedIn}
-  <Login />
+  <Login audience={loginAudience} />
 {:else}
   <div class="layout">
     <aside class="sidebar">
@@ -169,7 +175,7 @@
         {#if forbiddenRoute}
           <div class="card"><p class="muted">No tienes permisos para ver esta sección. Solo el administrador puede acceder.</p></div>
         {:else}
-          <svelte:component this={Page} />
+          <svelte:component this={Page} audience={loginAudience} />
         {/if}
       </main>
       <Footer />

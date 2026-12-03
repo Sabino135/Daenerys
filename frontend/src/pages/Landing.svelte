@@ -8,7 +8,7 @@
 
   $: isStaff = !!$user && $user.role !== 'cliente';
   $: primary = !$user
-    ? { label: 'ENTRAR A DAENERYS', path: '/login' }
+    ? { label: 'ENTRAR A DAENERYS', path: '/login-cliente' }
     : isStaff
       ? { label: 'IR AL PANEL', path: '/dashboard' }
       : { label: 'IR A LA TIENDA', path: '/tienda' };

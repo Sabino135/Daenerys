@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api, fmtMoney, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
   import { user, navigate } from '../lib/store';
 
   let dash = null;
@@ -40,6 +41,18 @@
       [dash, products] = await Promise.all([api('/reports/dashboard'), api('/products')]);
     } catch (e) { error = e.message; }
     loading = false;
+  }
+
+  function exportRecent() {
+    if (!dash?.recentOrders?.length) return;
+    downloadCSV(
+      csvFilename('pedidos-recientes'),
+      ['Fecha', 'Cliente', 'Vendedor', 'Ítems', 'Total', 'Método de pago', 'Estado'],
+      dash.recentOrders.map(o => [
+        o.created_at || '', o.customer || 'Mostrador', o.user || '',
+        o.items ?? 0, Number(o.total || 0), o.payment_method || '', o.status || ''
+      ])
+    );
   }
 
   onMount(load);
@@ -144,7 +157,7 @@
     </div>
 
     <div class="card">
-      <div class="card-head"><h3>Pedidos recientes</h3><a href="#/sales" on:click|preventDefault={() => navigate('/sales')}>Ver todos</a></div>
+      <div class="card-head"><h3>Pedidos recientes</h3><div class="flex"><button class="secondary" style="padding:4px 10px;font-size:12px" on:click={exportRecent} disabled={!dash.recentOrders.length}>CSV</button><a href="#/sales" on:click|preventDefault={() => navigate('/sales')}>Ver todos</a></div></div>
       {#if dash.recentOrders.length === 0}
         <p class="muted">Sin pedidos todavía.</p>
       {:else}

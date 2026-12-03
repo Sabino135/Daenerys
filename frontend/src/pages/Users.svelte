@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
   import { user } from '../lib/store';
 
   const isAdmin = $user?.role === 'admin';
@@ -61,11 +62,21 @@
     catch (e) { error = e.message; }
   }
 
+  function exportCSV() {
+    if (!users.length) return;
+    downloadCSV(
+      csvFilename('usuarios'),
+      ['Nombre', 'Email', 'Rol', 'Estado', 'Alta'],
+      users.map(u => [u.name || '', u.email || '', ROLE_LABELS[u.role] || u.role || '', u.active ? 'Activo' : 'Inactivo', u.created_at || ''])
+    );
+  }
+
   onMount(load);
 </script>
 
 <div class="toolbar">
   <h2 class="page-title" style="margin:0;flex:1">Usuarios y permisos</h2>
+  <button class="secondary" on:click={exportCSV} disabled={!users.length}>Exportar CSV</button>
   {#if isAdmin}<button on:click={startNew}>+ Nuevo usuario</button>{/if}
 </div>
 

@@ -1,6 +1,6 @@
 const { supabase } = require('../db/supabase');
 const express = require('express');
-const { authRequired, requireRole } = require('../middleware/auth');
+const { authRequired, staffRequired, requireRole } = require('../middleware/auth');
 const { crudRouter } = require('./crud');
 const authRoutes = require('./auth');
 const inventoryRoutes = require('./inventory');
@@ -15,6 +15,7 @@ const paymentMethodsRoutes = require('./payment-methods');
 const storeWebhookRoutes = require('./store-webhooks');
 const activityRoutes = require('./activity');
 const backupRoutes = require('./backup');
+const accessRoutes = require('./access');
 
 const router = express.Router();
 
@@ -32,14 +33,16 @@ router.use('/delivery-zones', deliveryZonesRoutes);
 router.use('/payment-methods', paymentMethodsRoutes);
 router.use('/activity', activityRoutes);
 router.use('/backup', backupRoutes);
+router.use('/access', accessRoutes);
 
-// CRUDs protegidos: cualquier miembro del equipo puede LEER;
+// CRUDs protegidos: solo miembros del equipo (staff) pueden LEER;
 // las escrituras (POST/PUT/DELETE) exigen rol según writeRoles
 // (por defecto solo admin; se puede ampliar por recurso).
+// Los clientes de la tienda ('cliente') quedan fuera aunque tengan sesión.
 function authedCrud(config) {
   const writeRoles = config.writeRoles || ['admin'];
   const r = express.Router();
-  r.use(authRequired);
+  r.use(staffRequired);
   r.use((req, res, next) => {
     if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && !writeRoles.includes(req.user?.role)) {
       return res.status(403).json({ error: 'No tienes permisos para esta acción' });

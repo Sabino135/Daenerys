@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api, fmtMoney, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
 
   let from = '';
   let to = '';
@@ -33,35 +34,20 @@
     loading = false;
   }
 
-  function csvEscape(v) {
-    const s = v == null ? '' : String(v);
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  }
-
-  function downloadCSV(filename, headers, rows) {
-    const csv = [headers.join(','), ...rows.map(r => r.map(csvEscape).join(','))].join('\n');
-    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
-
   function exportProducts() {
-    downloadCSV('productos.csv',
+    downloadCSV(csvFilename('reporte-productos'),
       ['Producto', 'Unidades', 'Ingresos', 'Costo', 'Utilidad'],
       products.map(p => [p.name, p.quantity, p.revenue.toFixed(2), p.cost.toFixed(2), p.profit.toFixed(2)]));
   }
 
   function exportCustomers() {
-    downloadCSV('clientes.csv',
+    downloadCSV(csvFilename('reporte-clientes'),
       ['Cliente', 'Teléfono', 'Compras POS', 'Pedidos web', 'Total'],
       customers.map(c => [c.name, c.phone, c.purchases, c.orders, c.total.toFixed(2)]));
   }
 
   function exportInventory() {
-    downloadCSV('inventario.csv',
+    downloadCSV(csvFilename('reporte-inventario'),
       ['Ingrediente', 'Unidad', 'Stock', 'Stock mín.', 'Costo unit.', 'Valor', 'Alerta'],
       (inventory?.items || []).map(i => [i.name, i.unit, i.stock, i.min_stock ?? '', i.cost_per_unit, i.stock_value.toFixed(2), i.low ? 'Sí' : 'No']));
   }

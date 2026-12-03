@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api, fmtDate } from '../lib/api';
+  import { downloadCSV, csvFilename } from '../lib/csv';
   import { user } from '../lib/store';
   import { supabase } from '../lib/supabase';
   import DeliveryZones from './DeliveryZones.svelte';
@@ -182,6 +183,28 @@
     catch (e) { pmError = e.message; }
   }
 
+  function exportPayMethods() {
+    if (!payMethods.length) return;
+    downloadCSV(
+      csvFilename('cuentas-cobro'),
+      ['Nombre', 'Tipo', 'Banco', 'Titular', 'CLABE', 'Cuenta', 'Tarjeta', 'Instrucciones', 'Estado', 'Orden'],
+      payMethods.map(m => [
+        m.name || '', m.kind || '', m.bank_name || '', m.holder_name || '',
+        m.clabe || '', m.account_number || '', m.card_number || '',
+        m.instructions || '', m.active ? 'Activa' : 'Inactiva', m.sort_order ?? 0
+      ])
+    );
+  }
+
+  function exportActivity() {
+    if (!activity.length) return;
+    downloadCSV(
+      csvFilename('registro-actividad'),
+      ['Fecha', 'Usuario', 'Acción', 'Detalle'],
+      activity.map(a => [a.created_at || '', a.user_email || '', ACTION_LABELS[a.action] || a.action || '', a.details ? JSON.stringify(a.details) : ''])
+    );
+  }
+
   onMount(async () => {
     try {
       s = await api('/orders/settings');
@@ -341,7 +364,10 @@
   <div class="card">
     <div class="flex" style="justify-content:space-between;align-items:center">
       <h3 style="margin:0">Cuentas de cobro (transferencias / tarjetas)</h3>
-      <button class="secondary" style="padding:6px 12px;font-size:13px" on:click={pmNew}>+ Agregar cuenta</button>
+      <div class="flex">
+        <button class="secondary" style="padding:6px 12px;font-size:13px" on:click={exportPayMethods} disabled={!payMethods.length}>Exportar CSV</button>
+        <button class="secondary" style="padding:6px 12px;font-size:13px" on:click={pmNew}>+ Agregar cuenta</button>
+      </div>
     </div>
     <p class="muted" style="font-size:12px">Se muestran al cliente solo cuando el método de pago correspondiente está habilitado. No ingreses CVV ni contraseñas bancarias.</p>
     {#if pmError}<div class="error-msg">{pmError}</div>{/if}
@@ -419,9 +445,12 @@
     <div class="card">
       <div class="flex" style="justify-content:space-between;align-items:center">
         <h3 style="margin:0">Registro de actividad</h3>
-        <button class="secondary" style="padding:6px 12px;font-size:13px" on:click={loadActivity} disabled={actLoading}>
-          {actLoading ? 'Cargando…' : 'Actualizar'}
-        </button>
+        <div class="flex">
+          <button class="secondary" style="padding:6px 12px;font-size:13px" on:click={exportActivity} disabled={!activity.length}>Exportar CSV</button>
+          <button class="secondary" style="padding:6px 12px;font-size:13px" on:click={loadActivity} disabled={actLoading}>
+            {actLoading ? 'Cargando…' : 'Actualizar'}
+          </button>
+        </div>
       </div>
       {#if actError}<div class="error-msg">{actError}</div>{/if}
       {#if activity.length === 0 && !actLoading}<p class="muted">Sin actividad registrada todavía.</p>

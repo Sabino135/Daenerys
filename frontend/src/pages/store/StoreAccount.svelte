@@ -1,8 +1,9 @@
 <script>
   import { onMount } from 'svelte';
   import { supabase } from '../../lib/supabase';
-  import { api, fmtMoney, fmtDate } from '../../lib/api';
-  import { navigate } from '../../lib/store';
+  import { api, fmtMoney, fmtDate, logAccessEvent } from '../../lib/api';
+  import { downloadCSV, csvFilename } from '../../lib/csv';
+  import { navigate, markExpectedSignOut } from '../../lib/store';
   import { storeSettings, loadStoreSettings } from '../../lib/storefront';
   import WhatsAppButton from '../../lib/WhatsAppButton.svelte';
 
@@ -101,7 +102,26 @@
     loading = false;
   }
 
+  function exportOrders() {
+    if (!orders.length) return;
+    downloadCSV(
+      csvFilename('mis-pedidos'),
+      ['Pedido', 'Fecha', 'Productos', 'Entrega', 'Total', 'Estado del pedido', 'Estado del pago'],
+      orders.map(o => [
+        o.order_number ?? o.id.slice(0, 8),
+        o.created_at || '',
+        (o.order_items || []).map(i => `${i.quantity} x ${i.name}`).join('; '),
+        o.delivery_method === 'delivery' ? 'Domicilio' : 'Recoger',
+        Number(o.total || 0),
+        ORDER_STATUS[o.status] || o.status || '',
+        PAY_STATUS[o.payment_status] || o.payment_status || ''
+      ])
+    );
+  }
+
   async function logout() {
+    await logAccessEvent('logout');
+    markExpectedSignOut();
     await supabase.auth.signOut();
     customer = null;
     orders = [];
@@ -155,7 +175,10 @@
       </div>
     {/if}
 
-    <h3 style="margin-top:18px">Mis pedidos</h3>
+    <div class="flex" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <h3 style="margin:0">Mis pedidos</h3>
+      <button class="secondary" style="padding:5px 12px;font-size:13px" on:click={exportOrders} disabled={!orders.length}>Exportar CSV</button>
+    </div>
     {#if ordersError}<div class="error-msg">{ordersError}</div>{/if}
     {#if ordersLoading}<p class="muted">Cargando pedidos…</p>
     {:else if orders.length === 0}<p class="muted">Aún no tienes pedidos en línea.</p>
