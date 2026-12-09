@@ -77,6 +77,63 @@ router.get('/movements', async (req, res) => {
   }
 });
 
+// PUT /api/inventory/movements/:id — editar el motivo de un movimiento
+router.put('/movements/:id', invWrite, async (req, res) => {
+  try {
+    const { reason } = req.body || {};
+    const { data, error } = await supabase
+      .from('inventory_movements')
+      .update({ reason: reason ?? null })
+      .eq('id', req.params.id)
+      .select('*, ingredients(name, unit)')
+      .single();
+    if (error) {
+      if (error.code === 'PGRST116' || /0 rows/i.test(error.message || '')) {
+        return res.status(404).json({ error: 'Movimiento no encontrado' });
+      }
+      throw error;
+    }
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: 'Error al actualizar movimiento' });
+  }
+});
+
+// DELETE /api/inventory/movements/:id — elimina un movimiento manual y
+// revierte su efecto en el stock del ingrediente. Los movimientos
+// generados por ventas (reference_id) no se pueden borrar: para eso
+// está la cancelación/eliminación de la venta.
+router.delete('/movements/:id', invWrite, async (req, res) => {
+  try {
+    const { data: m } = await supabase
+      .from('inventory_movements').select('*').eq('id', req.params.id).maybeSingle();
+    if (!m) return res.status(404).json({ error: 'Movimiento no encontrado' });
+    if (m.reference_id) {
+      return res.status(400).json({ error: 'Este movimiento pertenece a una venta; cancela o elimina la venta en su lugar' });
+    }
+
+    const { data: ing } = await supabase
+      .from('ingredients').select('stock').eq('id', m.ingredient_id).maybeSingle();
+    if (!ing) return res.status(404).json({ error: 'Ingrediente no encontrado' });
+
+    // quantity ya viene con signo: revertir = restar ese valor al stock
+    const newStock = Number(ing.stock) - Number(m.quantity);
+    if (newStock < 0) {
+      return res.status(400).json({ error: 'No se puede eliminar: el stock del ingrediente quedaría en negativo' });
+    }
+    const { error: uErr } = await supabase
+      .from('ingredients').update({ stock: newStock }).eq('id', m.ingredient_id);
+    if (uErr) throw uErr;
+
+    const { error } = await supabase.from('inventory_movements').delete().eq('id', m.id);
+    if (error) throw error;
+    res.json({ ok: true, stock: newStock });
+  } catch (err) {
+    console.error('[inventory/movements DELETE]', err);
+    res.status(500).json({ error: 'Error al eliminar movimiento' });
+  }
+});
+
 // Recetas: ingredientes requeridos por producto
 router.get('/recipes', async (req, res) => {
   try {
@@ -106,6 +163,35 @@ router.post('/recipes', invWrite, async (req, res) => {
     res.status(201).json(data);
   } catch (err) {
     res.status(400).json({ error: err.message || 'Error al crear receta' });
+  }
+});
+
+// PUT /api/inventory/recipes/:id — editar una receta existente
+router.put('/recipes/:id', invWrite, async (req, res) => {
+  try {
+    const { product_id, ingredient_id, quantity } = req.body || {};
+    const qty = Number(quantity);
+    if (!product_id || !ingredient_id || !Number.isFinite(qty) || qty <= 0) {
+      return res.status(400).json({ error: 'product_id, ingredient_id y quantity > 0 son requeridos' });
+    }
+    const { data, error } = await supabase
+      .from('recipes')
+      .update({ product_id, ingredient_id, quantity: qty })
+      .eq('id', req.params.id)
+      .select('*, products(name), ingredients(name, unit)')
+      .single();
+    if (error) {
+      if (error.code === 'PGRST116' || /0 rows/i.test(error.message || '')) {
+        return res.status(404).json({ error: 'Receta no encontrada' });
+      }
+      if (error.code === '23505') {
+        return res.status(400).json({ error: 'Ya existe una receta para ese producto e ingrediente' });
+      }
+      throw error;
+    }
+    res.json(data);
+  } catch (err) {
+    res.status(400).json({ error: err.message || 'Error al actualizar receta' });
   }
 });
 

@@ -13,6 +13,49 @@
   let customers = [];
   let inventory = null;
 
+  // Edición / eliminación de ingredientes (tabla de inventario)
+  let editIng = null;
+  let ingForm = {};
+  let ingSaving = false;
+  let notice = '';
+
+  function startIngEdit(i) {
+    editIng = i;
+    ingForm = {
+      name: i.name, unit: i.unit, stock: i.stock,
+      min_stock: i.min_stock ?? '', cost_per_unit: i.cost_per_unit, active: i.active
+    };
+  }
+
+  async function saveIng() {
+    ingSaving = true; error = ''; notice = '';
+    try {
+      const body = {
+        name: ingForm.name, unit: ingForm.unit,
+        stock: ingForm.stock === '' ? 0 : Number(ingForm.stock),
+        min_stock: ingForm.min_stock === '' ? null : Number(ingForm.min_stock),
+        cost_per_unit: ingForm.cost_per_unit === '' ? 0 : Number(ingForm.cost_per_unit),
+        active: !!ingForm.active
+      };
+      await api(`/ingredients/${editIng.id}`, { method: 'PUT', body });
+      editIng = null;
+      await load();
+    } catch (e) { error = e.message; }
+    ingSaving = false;
+  }
+
+  async function delIng(i) {
+    if (!confirm(`¿Eliminar el ingrediente "${i.name}"?`)) return;
+    error = ''; notice = '';
+    try {
+      const r = await api(`/ingredients/${i.id}`, { method: 'DELETE' });
+      if (r?.deactivated) {
+        notice = `"${i.name}" tiene registros asociados; se marcó como inactivo.`;
+      }
+      await load();
+    } catch (e) { error = e.message; }
+  }
+
   function qs() {
     const p = new URLSearchParams();
     if (from) p.set('from', from);
@@ -63,6 +106,7 @@
   <button on:click={load} disabled={loading}>{loading ? 'Cargando…' : 'Aplicar'}</button>
 </div>
 {#if error}<div class="error-msg card">{error}</div>{/if}
+{#if notice}<div class="card muted">{notice}</div>{/if}
 
 {#if summary}
   <div class="grid cols-4">
@@ -120,8 +164,46 @@
   <p class="muted">Valor total en existencia: <strong>{fmtMoney(inventory?.total_value)}</strong>
     {#if inventory?.low_stock?.length} · <span style="color:var(--danger)">{inventory.low_stock.length} ingrediente(s) bajo mínimo</span>{/if}
   </p>
+
+  {#if editIng}
+    <div class="card" style="background:var(--panel2)">
+      <h4 style="margin-top:0">Editar ingrediente: {editIng.name}</h4>
+      <div class="grid cols-2">
+        <div>
+          <label for="ri-name">Nombre *</label>
+          <input id="ri-name" bind:value={ingForm.name} />
+        </div>
+        <div>
+          <label for="ri-unit">Unidad</label>
+          <input id="ri-unit" bind:value={ingForm.unit} placeholder="pz, kg, lt…" />
+        </div>
+        <div>
+          <label for="ri-stock">Stock</label>
+          <input id="ri-stock" type="number" step="0.001" bind:value={ingForm.stock} />
+        </div>
+        <div>
+          <label for="ri-min">Stock mínimo</label>
+          <input id="ri-min" type="number" step="0.001" bind:value={ingForm.min_stock} placeholder="Vacío = sin alerta" />
+        </div>
+        <div>
+          <label for="ri-cost">Costo por unidad</label>
+          <input id="ri-cost" type="number" step="0.01" bind:value={ingForm.cost_per_unit} />
+        </div>
+        <div>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:24px">
+            <input type="checkbox" bind:checked={ingForm.active} style="width:auto;margin:0" /> Activo
+          </label>
+        </div>
+      </div>
+      <div class="flex">
+        <button on:click={saveIng} disabled={ingSaving || !ingForm.name}>{ingSaving ? 'Guardando…' : 'Guardar cambios'}</button>
+        <button class="secondary" on:click={() => editIng = null}>Cancelar</button>
+      </div>
+    </div>
+  {/if}
+
   <table>
-    <thead><tr><th>Ingrediente</th><th>Stock</th><th>Mínimo</th><th>Costo unit.</th><th>Valor</th><th>Alerta</th></tr></thead>
+    <thead><tr><th>Ingrediente</th><th>Stock</th><th>Mínimo</th><th>Costo unit.</th><th>Valor</th><th>Alerta</th><th></th></tr></thead>
     <tbody>
       {#each inventory?.items || [] as i}
         <tr>
@@ -131,6 +213,10 @@
           <td>{fmtMoney(i.cost_per_unit)}</td>
           <td>{fmtMoney(i.stock_value)}</td>
           <td>{#if i.low}<span class="badge warn">Bajo</span>{:else}<span class="badge ok">OK</span>{/if}</td>
+          <td style="white-space:nowrap">
+            <button class="secondary" style="padding:3px 8px;font-size:12px" on:click={() => startIngEdit(i)}>Editar</button>
+            <button class="danger" style="padding:3px 8px;font-size:12px;margin-left:6px" on:click={() => delIng(i)}>✕</button>
+          </td>
         </tr>
       {/each}
     </tbody>

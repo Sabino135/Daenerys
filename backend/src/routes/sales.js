@@ -1,6 +1,6 @@
 const { supabase } = require('../db/supabase');
 const express = require('express');
-const { staffRequired } = require('../middleware/auth');
+const { staffRequired, roleOnly } = require('../middleware/auth');
 
 const router = express.Router();
 router.use(staffRequired);
@@ -251,6 +251,74 @@ router.get('/:id', async (req, res) => {
     res.json(data);
   } catch (err) {
     res.status(500).json({ error: 'Error al consultar venta' });
+  }
+});
+
+// PUT /api/sales/:id — editar datos de la venta (pago, monto recibido, notas)
+router.put('/:id', async (req, res) => {
+  try {
+    const { payment_method, amount_received, notes, customer_id } = req.body || {};
+    const { data: sale } = await supabase.from('sales').select('*').eq('id', req.params.id).maybeSingle();
+    if (!sale) return res.status(404).json({ error: 'Venta no encontrada' });
+
+    const body = {};
+    if (payment_method !== undefined) {
+      if (!['cash', 'card', 'transfer'].includes(payment_method)) {
+        return res.status(400).json({ error: 'Método de pago inválido' });
+      }
+      body.payment_method = payment_method;
+    }
+    if (amount_received !== undefined) {
+      const ar = amount_received === null || amount_received === '' ? null : Number(amount_received);
+      if (ar != null && (!Number.isFinite(ar) || ar < 0)) {
+        return res.status(400).json({ error: 'Monto recibido inválido' });
+      }
+      body.amount_received = ar;
+      body.change_given = ar != null ? Math.round((ar - Number(sale.total)) * 100) / 100 : null;
+    }
+    if (notes !== undefined) body.notes = notes;
+    if (customer_id !== undefined) body.customer_id = customer_id || null;
+    if (!Object.keys(body).length) {
+      return res.status(400).json({ error: 'No hay campos para actualizar' });
+    }
+
+    const { data, error } = await supabase
+      .from('sales').update(body).eq('id', req.params.id).select().single();
+    if (error) throw error;
+    res.json(data);
+  } catch (err) {
+    console.error('[sales PUT]', err);
+    res.status(500).json({ error: 'Error al actualizar la venta' });
+  }
+});
+
+// DELETE /api/sales/:id — eliminación permanente (solo admin).
+// Si la venta estaba completada, reintegra el inventario antes de borrarla.
+router.delete('/:id', roleOnly('admin'), async (req, res) => {
+  try {
+    const { data: sale } = await supabase.from('sales').select('*').eq('id', req.params.id).maybeSingle();
+    if (!sale) return res.status(404).json({ error: 'Venta no encontrada' });
+
+    if (sale.status === 'completed') {
+      const { error: rpcErr } = await supabase.rpc('restock_sale', {
+        p_sale_id: sale.id,
+        p_user_id: req.user.id
+      });
+      if (rpcErr) throw rpcErr;
+      // La RPC etiqueta los movimientos como "Cancelación"; corregir el motivo.
+      await supabase.from('inventory_movements')
+        .update({ reason: `Eliminación venta #${sale.id.slice(0, 8)}` })
+        .eq('reference_id', sale.id)
+        .eq('reason', `Cancelación venta #${sale.id.slice(0, 8)}`);
+    }
+
+    // sale_items se borra en cascada; orders.sale_id queda en null.
+    const { error } = await supabase.from('sales').delete().eq('id', sale.id);
+    if (error) throw error;
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[sales DELETE]', err);
+    res.status(500).json({ error: 'Error al eliminar la venta' });
   }
 });
 

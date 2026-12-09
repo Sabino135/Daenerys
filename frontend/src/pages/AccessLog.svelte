@@ -18,6 +18,12 @@
   let rows = [];
   let loading = true;
   let error = '';
+  let notice = '';
+
+  // Edición / eliminación de registros
+  let editRow = null;
+  let editForm = {};
+  let editSaving = false;
 
   let fQ = '';
   let fRole = '';
@@ -48,6 +54,33 @@
     return [browser, os].filter(Boolean).join(' · ');
   }
 
+  function startEdit(r) {
+    editRow = r;
+    editForm = { user_name: r.user_name || '', user_email: r.user_email || '', event: r.event || 'login', ip: r.ip || '' };
+  }
+
+  async function saveEdit() {
+    editSaving = true; error = '';
+    try {
+      const body = { user_name: editForm.user_name, user_email: editForm.user_email, event: editForm.event, ip: editForm.ip };
+      await api(`/access/${editRow.id}`, { method: 'PUT', body });
+      editRow = null;
+      await load();
+    } catch (e) { error = e.message; }
+    editSaving = false;
+  }
+
+  async function remove(r) {
+    if (!confirm('¿Eliminar este registro de acceso?')) return;
+    error = ''; notice = '';
+    try {
+      await api(`/access/${r.id}`, { method: 'DELETE' });
+      if (editRow?.id === r.id) editRow = null;
+      rows = rows.filter(x => x.id !== r.id);
+      notice = 'Registro eliminado.';
+    } catch (e) { error = e.message; }
+  }
+
   function exportCSV() {
     if (!rows.length) return;
     downloadCSV(
@@ -74,6 +107,38 @@
   <button class="secondary" on:click={exportCSV} disabled={!rows.length}>Exportar CSV</button>
 </div>
 {#if error}<div class="error-msg card">{error}</div>{/if}
+{#if notice}<div class="card muted">{notice}</div>{/if}
+
+{#if editRow}
+  <div class="card">
+    <h3>Editar registro de acceso</h3>
+    <p class="muted">{fmtDate(editRow.created_at)}</p>
+    <div class="grid cols-2">
+      <div>
+        <label for="ae-name">Usuario</label>
+        <input id="ae-name" bind:value={editForm.user_name} />
+      </div>
+      <div>
+        <label for="ae-email">Correo</label>
+        <input id="ae-email" type="email" bind:value={editForm.user_email} />
+      </div>
+      <div>
+        <label for="ae-event">Evento</label>
+        <select id="ae-event" bind:value={editForm.event}>
+          {#each Object.entries(EVENT_LABELS) as [v, l]}<option value={v}>{l}</option>{/each}
+        </select>
+      </div>
+      <div>
+        <label for="ae-ip">IP</label>
+        <input id="ae-ip" bind:value={editForm.ip} />
+      </div>
+    </div>
+    <div class="flex">
+      <button on:click={saveEdit} disabled={editSaving}>{editSaving ? 'Guardando…' : 'Guardar cambios'}</button>
+      <button class="secondary" on:click={() => editRow = null}>Cancelar</button>
+    </div>
+  </div>
+{/if}
 
 <div class="toolbar" style="flex-wrap:wrap">
   <input placeholder="Nombre o correo…" bind:value={fQ} on:keydown={(e) => e.key === 'Enter' && load()} style="width:200px" />
@@ -103,7 +168,7 @@
   {:else if rows.length === 0}<p class="muted">Sin registros de acceso con esos filtros.</p>
   {:else}
     <table>
-      <thead><tr><th>Fecha</th><th>Usuario</th><th>Correo</th><th>Tipo</th><th>Rol</th><th>Evento</th><th>Dispositivo</th><th>IP</th></tr></thead>
+      <thead><tr><th>Fecha</th><th>Usuario</th><th>Correo</th><th>Tipo</th><th>Rol</th><th>Evento</th><th>Dispositivo</th><th>IP</th><th></th></tr></thead>
       <tbody>
         {#each rows as r}
           <tr>
@@ -119,6 +184,10 @@
             </td>
             <td class="muted" style="font-size:12px" title={r.user_agent || ''}>{shortUA(r.user_agent)}</td>
             <td class="muted" style="font-size:12px">{r.ip || '—'}</td>
+            <td style="white-space:nowrap">
+              <button class="secondary" style="padding:3px 8px;font-size:12px" on:click={() => startEdit(r)}>Editar</button>
+              <button class="danger" style="padding:3px 8px;font-size:12px;margin-left:6px" on:click={() => remove(r)}>✕</button>
+            </td>
           </tr>
         {/each}
       </tbody>

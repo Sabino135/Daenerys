@@ -86,12 +86,47 @@
   let activity = [];
   let actLoading = false;
   let actError = '';
+  let actEdit = null;
+  let actForm = {};
+  let actSaving = false;
   async function loadActivity() {
     if (!isAdmin) return;
     actLoading = true; actError = '';
     try { activity = await api('/activity?limit=100'); }
     catch (e) { actError = e.message; activity = []; }
     actLoading = false;
+  }
+
+  function actStartEdit(a) {
+    actEdit = a;
+    actForm = {
+      action: a.action || '',
+      user_email: a.user_email || '',
+      details: a.details ? JSON.stringify(a.details) : ''
+    };
+  }
+
+  async function actSave() {
+    actSaving = true; actError = '';
+    try {
+      await api(`/activity/${actEdit.id}`, {
+        method: 'PUT',
+        body: { action: actForm.action, user_email: actForm.user_email, details: actForm.details }
+      });
+      actEdit = null;
+      await loadActivity();
+    } catch (e) { actError = e.message; }
+    actSaving = false;
+  }
+
+  async function actDelete(a) {
+    if (!confirm('¿Eliminar esta entrada del registro de actividad?')) return;
+    actError = '';
+    try {
+      await api(`/activity/${a.id}`, { method: 'DELETE' });
+      activity = activity.filter(x => x.id !== a.id);
+      if (actEdit?.id === a.id) actEdit = null;
+    } catch (e) { actError = e.message; }
   }
   const ACTION_LABELS = {
     'settings.update': 'Configuración actualizada',
@@ -100,6 +135,7 @@
     'user.create': 'Usuario creado',
     'user.update': 'Usuario editado',
     'user.deactivate': 'Usuario desactivado',
+    'user.delete': 'Usuario eliminado',
     'backup.export': 'Respaldo exportado'
   };
 
@@ -453,11 +489,35 @@
         </div>
       </div>
       {#if actError}<div class="error-msg">{actError}</div>{/if}
+
+      {#if actEdit}
+        <div class="card" style="background:var(--panel2)">
+          <h4 style="margin-top:0">Editar entrada del registro</h4>
+          <p class="muted" style="font-size:12px">{fmtDate(actEdit.created_at)}</p>
+          <div class="grid cols-2">
+            <div>
+              <label for="act-action">Acción</label>
+              <input id="act-action" bind:value={actForm.action} />
+            </div>
+            <div>
+              <label for="act-email">Usuario (correo)</label>
+              <input id="act-email" bind:value={actForm.user_email} />
+            </div>
+          </div>
+          <label for="act-details">Detalle (JSON)</label>
+          <input id="act-details" bind:value={actForm.details} placeholder={'Ej. {"campo": "valor"}'} />
+          <div class="flex">
+            <button on:click={actSave} disabled={actSaving}>{actSaving ? 'Guardando…' : 'Guardar cambios'}</button>
+            <button class="secondary" on:click={() => actEdit = null}>Cancelar</button>
+          </div>
+        </div>
+      {/if}
+
       {#if activity.length === 0 && !actLoading}<p class="muted">Sin actividad registrada todavía.</p>
       {:else}
         <div style="overflow-x:auto">
           <table>
-            <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead>
+            <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th><th></th></tr></thead>
             <tbody>
               {#each activity as a}
                 <tr>
@@ -465,6 +525,10 @@
                   <td>{a.user_email || '—'}</td>
                   <td><span class="badge">{ACTION_LABELS[a.action] || a.action}</span></td>
                   <td class="muted" style="font-size:12px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{a.details ? JSON.stringify(a.details) : '—'}</td>
+                  <td style="white-space:nowrap">
+                    <button class="secondary" style="padding:3px 8px;font-size:12px" on:click={() => actStartEdit(a)}>Editar</button>
+                    <button class="danger" style="padding:3px 8px;font-size:12px;margin-left:6px" on:click={() => actDelete(a)}>✕</button>
+                  </td>
                 </tr>
               {/each}
             </tbody>

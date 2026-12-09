@@ -88,4 +88,52 @@ router.get('/', staffRequired, roleOnly('admin'), async (req, res) => {
   }
 });
 
+// PUT /api/access/:id — corregir datos de un registro de acceso (solo admin)
+router.put('/:id', staffRequired, roleOnly('admin'), async (req, res) => {
+  try {
+    const { user_name, user_email, event, ip } = req.body || {};
+    const body = {};
+    if (user_name !== undefined) body.user_name = user_name || null;
+    if (user_email !== undefined) body.user_email = user_email || null;
+    if (ip !== undefined) body.ip = ip || null;
+    if (event !== undefined) {
+      if (!EVENTS.includes(event)) {
+        return res.status(400).json({ error: 'Evento inválido' });
+      }
+      body.event = event;
+    }
+    if (!Object.keys(body).length) {
+      return res.status(400).json({ error: 'No hay campos para actualizar' });
+    }
+    const { data, error } = await supabase
+      .from('access_log').update(body).eq('id', req.params.id).select().single();
+    if (error) {
+      if (error.code === 'PGRST116' || /0 rows/i.test(error.message || '')) {
+        return res.status(404).json({ error: 'Registro no encontrado' });
+      }
+      throw error;
+    }
+    res.json(data);
+  } catch (err) {
+    console.error('[access PUT]', err);
+    res.status(500).json({ error: 'Error al actualizar el registro' });
+  }
+});
+
+// DELETE /api/access/:id — eliminar un registro de acceso (solo admin)
+router.delete('/:id', staffRequired, roleOnly('admin'), async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from('access_log').delete().eq('id', req.params.id).select('id');
+    if (error) throw error;
+    if (!data || data.length === 0) {
+      return res.status(404).json({ error: 'Registro no encontrado' });
+    }
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[access DELETE]', err);
+    res.status(500).json({ error: 'Error al eliminar el registro' });
+  }
+});
+
 module.exports = router;

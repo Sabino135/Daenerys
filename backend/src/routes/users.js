@@ -130,20 +130,36 @@ router.put('/:id', roleOnly('admin'), async (req, res) => {
   }
 });
 
-// DELETE /api/users/:id — desactivación lógica (bloquea el acceso)
+// DELETE /api/users/:id — desactivación lógica (bloquea el acceso).
+// Con ?permanent=true intenta el borrado real de la cuenta en Supabase
+// Auth (lo que cascada también elimina public.users). Si el usuario tiene
+// historial que lo referencia (ventas, movimientos), la FK lo impide y se
+// hace desactivación lógica como respaldo.
 router.delete('/:id', roleOnly('admin'), async (req, res) => {
   try {
     const id = req.params.id;
     if (id === req.user.id) {
-      return res.status(400).json({ error: 'No puedes desactivar tu propia cuenta' });
+      return res.status(400).json({ error: 'No puedes eliminar ni desactivar tu propia cuenta' });
     }
+    const permanent = req.query.permanent === 'true' || req.body?.permanent === true;
+
+    if (permanent) {
+      const { error: aErr } = await supabase.auth.admin.deleteUser(id);
+      if (!aErr) {
+        await logActivity(req, 'user.delete', 'users', id);
+        return res.json({ ok: true, deleted: true });
+      }
+      // Respaldo: el usuario tiene registros asociados (ventas, etc.)
+      console.warn('[users DELETE permanent]', aErr.message || aErr);
+    }
+
     const { error } = await supabase.from('users').update({ active: false }).eq('id', id);
     if (error) throw error;
     await logActivity(req, 'user.deactivate', 'users', id);
-    res.json({ ok: true });
+    res.json({ ok: true, deactivated: true });
   } catch (err) {
     console.error('[users DELETE]', err);
-    res.status(500).json({ error: 'Error al desactivar usuario' });
+    res.status(500).json({ error: 'Error al eliminar usuario' });
   }
 });
 

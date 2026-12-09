@@ -19,10 +19,15 @@
   let adjType = 'in';
   let adjReason = '';
 
-  // Nueva receta
+  // Nueva / edición de receta
   let recProduct = '';
   let recIng = '';
   let recQty = '';
+  let editingRecipe = null;
+
+  // Edición / eliminación de movimientos
+  let editingMove = null;
+  let moveReason = '';
 
   const ingFields = [
     { name: 'name', label: 'Nombre', required: true },
@@ -66,15 +71,49 @@
     } catch (e) { error = e.message; }
   }
 
-  async function addRecipe() {
+  async function saveRecipe() {
     try {
-      await api('/inventory/recipes', {
-        method: 'POST',
-        body: { product_id: recProduct, ingredient_id: recIng, quantity: Number(recQty) }
-      });
+      const body = { product_id: recProduct, ingredient_id: recIng, quantity: Number(recQty) };
+      if (editingRecipe) {
+        await api(`/inventory/recipes/${editingRecipe.id}`, { method: 'PUT', body });
+      } else {
+        await api('/inventory/recipes', { method: 'POST', body });
+      }
+      editingRecipe = null;
       recProduct = ''; recIng = ''; recQty = '';
       load();
     } catch (e) { error = e.message; }
+  }
+
+  function editRecipe(r) {
+    editingRecipe = r;
+    recProduct = r.product_id;
+    recIng = r.ingredient_id;
+    recQty = r.quantity;
+  }
+
+  function cancelRecipeEdit() {
+    editingRecipe = null;
+    recProduct = ''; recIng = ''; recQty = '';
+  }
+
+  function editMove(m) {
+    editingMove = m;
+    moveReason = m.reason || '';
+  }
+
+  async function saveMove() {
+    try {
+      await api(`/inventory/movements/${editingMove.id}`, { method: 'PUT', body: { reason: moveReason } });
+      editingMove = null;
+      load();
+    } catch (e) { error = e.message; }
+  }
+
+  async function delMove(m) {
+    if (!confirm(`¿Eliminar este movimiento de "${m.ingredients?.name}" por ${m.quantity}?\n\nSe revertirá su efecto en el stock.`)) return;
+    try { await api(`/inventory/movements/${m.id}`, { method: 'DELETE' }); if (editingMove?.id === m.id) editingMove = null; load(); }
+    catch (e) { error = e.message; }
   }
 
   async function delRecipe(id) {
@@ -156,7 +195,7 @@
 {:else if tab === 'recipes'}
   <div class="grid cols-2">
     <div class="card">
-      <h3>Nueva receta</h3>
+      <h3>{editingRecipe ? 'Editar receta' : 'Nueva receta'}</h3>
       <label>Producto</label>
       <select bind:value={recProduct}>
         <option value="">— Seleccionar —</option>
@@ -169,7 +208,14 @@
       </select>
       <label>Cantidad por unidad</label>
       <input type="number" step="0.001" min="0" bind:value={recQty} />
-      <button on:click={addRecipe}>Agregar</button>
+      <div class="flex">
+        <button on:click={saveRecipe} disabled={!recProduct || !recIng || !recQty}>
+          {editingRecipe ? 'Guardar cambios' : 'Agregar'}
+        </button>
+        {#if editingRecipe}
+          <button class="secondary" on:click={cancelRecipeEdit}>Cancelar</button>
+        {/if}
+      </div>
     </div>
     <div class="card" style="overflow-x:auto">
       <h3>Recetas registradas</h3>
@@ -181,7 +227,10 @@
               <td>{r.products?.name}</td>
               <td>{r.ingredients?.name} ({r.ingredients?.unit})</td>
               <td>{r.quantity}</td>
-              <td><button class="danger" style="padding:3px 8px;font-size:12px" on:click={() => delRecipe(r.id)}>✕</button></td>
+              <td style="white-space:nowrap">
+                <button class="secondary" style="padding:3px 8px;font-size:12px" on:click={() => editRecipe(r)}>Editar</button>
+                <button class="danger" style="padding:3px 8px;font-size:12px;margin-left:6px" on:click={() => delRecipe(r.id)}>✕</button>
+              </td>
             </tr>
           {/each}
         </tbody>
@@ -190,9 +239,21 @@
   </div>
 
 {:else if tab === 'movements'}
+  {#if editingMove}
+    <div class="card">
+      <h3>Editar movimiento</h3>
+      <p class="muted">{editingMove.ingredients?.name} · {editingMove.quantity > 0 ? '+' : ''}{editingMove.quantity} · {fmtDate(editingMove.created_at)}</p>
+      <label for="mv-reason">Motivo</label>
+      <input id="mv-reason" bind:value={moveReason} />
+      <div class="flex">
+        <button on:click={saveMove}>Guardar cambios</button>
+        <button class="secondary" on:click={() => editingMove = null}>Cancelar</button>
+      </div>
+    </div>
+  {/if}
   <div class="card" style="overflow-x:auto">
     <table>
-      <thead><tr><th>Fecha</th><th>Ingrediente</th><th>Cantidad</th><th>Tipo</th><th>Motivo</th></tr></thead>
+      <thead><tr><th>Fecha</th><th>Ingrediente</th><th>Cantidad</th><th>Tipo</th><th>Motivo</th><th></th></tr></thead>
       <tbody>
         {#each movements as m}
           <tr>
@@ -201,6 +262,12 @@
             <td style="color:{m.quantity >= 0 ? 'var(--ok)' : 'var(--danger)'}">{m.quantity > 0 ? '+' : ''}{m.quantity}</td>
             <td><span class="badge">{m.type}</span></td>
             <td>{m.reason || '—'}</td>
+            <td style="white-space:nowrap">
+              <button class="secondary" style="padding:3px 8px;font-size:12px" on:click={() => editMove(m)}>Editar</button>
+              {#if !m.reference_id}
+                <button class="danger" style="padding:3px 8px;font-size:12px;margin-left:6px" on:click={() => delMove(m)}>✕</button>
+              {/if}
+            </td>
           </tr>
         {/each}
       </tbody>

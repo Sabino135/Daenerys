@@ -62,6 +62,19 @@
     catch (e) { error = e.message; }
   }
 
+  async function remove(u) {
+    if (u.id === $user?.id) { error = 'No puedes eliminar tu propia cuenta'; return; }
+    if (!confirm(`¿Eliminar permanentemente a "${u.name}"?\n\nSe borrará su cuenta de acceso. Si tiene ventas u otros registros asociados, solo se desactivará.`)) return;
+    error = '';
+    try {
+      const r = await api(`/users/${u.id}?permanent=true`, { method: 'DELETE' });
+      if (r?.deactivated) {
+        error = `"${u.name}" tiene registros asociados; se desactivó en lugar de borrarse.`;
+      }
+      await load();
+    } catch (e) { error = e.message; }
+  }
+
   function exportCSV() {
     if (!users.length) return;
     downloadCSV(
@@ -127,7 +140,10 @@
               {#if isAdmin}
                 <button class="secondary" style="padding:4px 10px;font-size:12px" on:click={() => startEdit(u)}>Editar</button>
                 {#if u.active && u.id !== $user?.id}
-                  <button class="danger" style="padding:4px 10px;font-size:12px;margin-left:6px" on:click={() => deactivate(u)}>Desactivar</button>
+                  <button class="secondary" style="padding:4px 10px;font-size:12px;margin-left:6px" on:click={() => deactivate(u)}>Desactivar</button>
+                {/if}
+                {#if u.id !== $user?.id}
+                  <button class="danger" style="padding:4px 10px;font-size:12px;margin-left:6px" on:click={() => remove(u)}>Eliminar</button>
                 {/if}
               {/if}
             </td>

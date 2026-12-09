@@ -29,4 +29,60 @@ router.get('/', roleOnly('admin'), async (req, res) => {
   }
 });
 
+// PUT /api/activity/:id — editar una entrada del registro (solo admin)
+router.put('/:id', roleOnly('admin'), async (req, res) => {
+  try {
+    const { action, user_email, details } = req.body || {};
+    const body = {};
+    if (action !== undefined) {
+      if (!action || typeof action !== 'string') {
+        return res.status(400).json({ error: 'Acción inválida' });
+      }
+      body.action = action.slice(0, 120);
+    }
+    if (user_email !== undefined) body.user_email = user_email || null;
+    if (details !== undefined) {
+      if (details === null || details === '') {
+        body.details = null;
+      } else if (typeof details === 'string') {
+        try { body.details = JSON.parse(details); }
+        catch { body.details = { note: details }; }
+      } else {
+        body.details = details;
+      }
+    }
+    if (!Object.keys(body).length) {
+      return res.status(400).json({ error: 'No hay campos para actualizar' });
+    }
+    const { data, error } = await supabase
+      .from('activity_log').update(body).eq('id', req.params.id).select().single();
+    if (error) {
+      if (error.code === 'PGRST116' || /0 rows/i.test(error.message || '')) {
+        return res.status(404).json({ error: 'Registro no encontrado' });
+      }
+      throw error;
+    }
+    res.json(data);
+  } catch (err) {
+    console.error('[activity PUT]', err);
+    res.status(500).json({ error: 'Error al actualizar el registro' });
+  }
+});
+
+// DELETE /api/activity/:id — eliminar una entrada del registro (solo admin)
+router.delete('/:id', roleOnly('admin'), async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from('activity_log').delete().eq('id', req.params.id).select('id');
+    if (error) throw error;
+    if (!data || data.length === 0) {
+      return res.status(404).json({ error: 'Registro no encontrado' });
+    }
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('[activity DELETE]', err);
+    res.status(500).json({ error: 'Error al eliminar el registro' });
+  }
+});
+
 module.exports = router;

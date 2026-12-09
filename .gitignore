@@ -5,3 +5,6 @@ dist/
 *.log
 .vercel
 .DS_Store
+
+# Respaldo local de la antigua carpeta android
+android_old/
