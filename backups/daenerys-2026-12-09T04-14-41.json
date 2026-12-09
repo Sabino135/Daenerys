@@ -1,0 +1,1965 @@
+{
+  "exported_at": "2026-12-09T04:14:41.264Z",
+  "tables": {
+    "categories": [
+      {
+        "id": "b47da0e0-44c1-401e-9aa6-c55113ae3025",
+        "name": "Hamburguesas",
+        "description": "Hamburguesas especiales Monster",
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.668392+00:00"
+      },
+      {
+        "id": "22f1ffe6-a4db-4e06-bedd-0a67b73fc960",
+        "name": "Platillos",
+        "description": "Carne Asada",
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.668392+00:00"
+      },
+      {
+        "id": "cba863cb-cca9-4d18-a194-fabd60927fea",
+        "name": "Acompañamientos",
+        "description": "Papas, cebolla, aguacate, spaguetti, capsut, chiles",
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.668392+00:00"
+      },
+      {
+        "id": "13da25f6-77b6-480c-b71b-1c5a69dfe1cf",
+        "name": "Bebidas",
+        "description": "Sodas, Aguas",
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.668392+00:00"
+      },
+      {
+        "id": "d9855f3c-822c-474e-bf86-69512df7082f",
+        "name": "Antojitos",
+        "description": "Burritos de Prensado, Peya, Chile relleno",
+        "active": true,
+        "created_at": "2026-11-27T22:39:14.679542+00:00"
+      }
+    ],
+    "products": [
+      {
+        "id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "name": "Burger Combo",
+        "description": "Hamburguesa Monster acompañada de papas y soda",
+        "price": 155,
+        "category_id": "b47da0e0-44c1-401e-9aa6-c55113ae3025",
+        "image_url": "https://nyxzorqzcucjmzdzkkig.supabase.co/storage/v1/object/public/product-images/products/1796059701189-aid7c8.png",
+        "active": true,
+        "created_at": "2026-11-12T20:07:19.135986+00:00",
+        "cost": 0,
+        "track_inventory": true,
+        "featured": true
+      },
+      {
+        "id": "3ec245a5-abca-417d-93c0-823e8b8bc5b6",
+        "name": "Burger Monster",
+        "description": "Hamburguesa Monster acompañada de papas",
+        "price": 125,
+        "category_id": "b47da0e0-44c1-401e-9aa6-c55113ae3025",
+        "image_url": "https://nyxzorqzcucjmzdzkkig.supabase.co/storage/v1/object/public/product-images/products/1796059717621-iulaoh.png",
+        "active": true,
+        "created_at": "2026-11-12T20:07:18.924259+00:00",
+        "cost": 0,
+        "track_inventory": true,
+        "featured": true
+      },
+      {
+        "id": "d794c1d3-4cb3-4923-8405-6621e6ce38f3",
+        "name": "Burrito de Prensado",
+        "description": "",
+        "price": 45,
+        "category_id": "d9855f3c-822c-474e-bf86-69512df7082f",
+        "image_url": "https://nyxzorqzcucjmzdzkkig.supabase.co/storage/v1/object/public/product-images/products/1796059730469-u0ggdx.png",
+        "active": true,
+        "created_at": "2026-11-13T00:39:12.750129+00:00",
+        "cost": 0,
+        "track_inventory": true,
+        "featured": true
+      },
+      {
+        "id": "794ffff1-1b54-4379-a71e-6a16d52122ed",
+        "name": "Burrito de Peya",
+        "description": "",
+        "price": 45,
+        "category_id": "d9855f3c-822c-474e-bf86-69512df7082f",
+        "image_url": "https://nyxzorqzcucjmzdzkkig.supabase.co/storage/v1/object/public/product-images/products/1796085443941-c9ffk1.png",
+        "active": true,
+        "created_at": "2026-11-13T00:39:12.29031+00:00",
+        "cost": 0,
+        "track_inventory": true,
+        "featured": true
+      },
+      {
+        "id": "c54d3aee-3582-46d0-8805-6f20d5c94a92",
+        "name": "Burrito de Chile Relleno",
+        "description": "",
+        "price": 45,
+        "category_id": "d9855f3c-822c-474e-bf86-69512df7082f",
+        "image_url": "https://nyxzorqzcucjmzdzkkig.supabase.co/storage/v1/object/public/product-images/products/1796085473346-imk99y.png",
+        "active": true,
+        "created_at": "2026-11-30T00:12:34.455457+00:00",
+        "cost": 0,
+        "track_inventory": true,
+        "featured": true
+      },
+      {
+        "id": "26f2d1c9-4b9c-4547-8105-9703658dbe57",
+        "name": "Carne Asada Combo",
+        "description": "Carne asada, con soda y spaghetti",
+        "price": 200,
+        "category_id": "22f1ffe6-a4db-4e06-bedd-0a67b73fc960",
+        "image_url": "https://nyxzorqzcucjmzdzkkig.supabase.co/storage/v1/object/public/product-images/products/1796085517368-mzx9as.png",
+        "active": true,
+        "created_at": "2026-11-12T20:07:18.745037+00:00",
+        "cost": 0,
+        "track_inventory": true,
+        "featured": true
+      }
+    ],
+    "ingredients": [
+      {
+        "id": "39d41148-05c2-47cb-8142-bd84acb81d12",
+        "name": "Pan hamburguesa",
+        "unit": "pz",
+        "stock": 100,
+        "min_stock": 20,
+        "cost_per_unit": 8,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "a81ca405-31cb-4a1c-b79a-51736affdf50",
+        "name": "Pollo",
+        "unit": "kg",
+        "stock": 20,
+        "min_stock": 5,
+        "cost_per_unit": 90,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "24e4fa77-1039-47fa-ad1f-70432a5f9fc1",
+        "name": "Tortilla de maíz",
+        "unit": "pz",
+        "stock": 100,
+        "min_stock": 25,
+        "cost_per_unit": 5,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "793219e3-dbe2-4266-91a8-854c7c75de81",
+        "name": "Lechuga",
+        "unit": "kg",
+        "stock": 6,
+        "min_stock": 1.5,
+        "cost_per_unit": 25,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "52db2ee5-cf2b-42a0-bb81-d77d03663fdb",
+        "name": "Papas",
+        "unit": "kg",
+        "stock": 40,
+        "min_stock": 10,
+        "cost_per_unit": 18,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "74141dd2-4791-45e8-9600-e87ddd99a3cc",
+        "name": "Agua embotellada",
+        "unit": "pz",
+        "stock": 48,
+        "min_stock": 12,
+        "cost_per_unit": 12,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "44f2e504-c45f-43ea-b8b0-ad5e4d7873d0",
+        "name": "Tomate",
+        "unit": "kg",
+        "stock": 4.95,
+        "min_stock": 1,
+        "cost_per_unit": 30,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "6f1c024b-9483-4025-9483-41d5f98471ca",
+        "name": "Tortilla de harina",
+        "unit": "pz",
+        "stock": 119,
+        "min_stock": 30,
+        "cost_per_unit": 6,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "d0b025d8-a059-4f00-878d-2a594519742c",
+        "name": "Cebolla",
+        "unit": "kg",
+        "stock": 4.95,
+        "min_stock": 1,
+        "cost_per_unit": 22,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "f42f0cb5-bf04-4acd-97d5-9ede257bd0b1",
+        "name": "Queso americano",
+        "unit": "kg",
+        "stock": 7.94,
+        "min_stock": 2,
+        "cost_per_unit": 180,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "fddeba8b-d9c0-4013-9f40-a71de399308c",
+        "name": "Salsa especial",
+        "unit": "lt",
+        "stock": 3.94,
+        "min_stock": 1,
+        "cost_per_unit": 60,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "3697876d-a541-44f6-98c5-5c8542984a0c",
+        "name": "Aceite vegetal",
+        "unit": "lt",
+        "stock": 14.95,
+        "min_stock": 4,
+        "cost_per_unit": 45,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "99f29d8a-ffce-4704-9b89-1cf593ae314a",
+        "name": "Carne de res",
+        "unit": "kg",
+        "stock": 24.4,
+        "min_stock": 5,
+        "cost_per_unit": 120,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "b83e9841-eda6-4252-8d2f-e21df3d08320",
+        "name": "Spaghetti",
+        "unit": "kg",
+        "stock": 14.85,
+        "min_stock": 4,
+        "cost_per_unit": 28,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      },
+      {
+        "id": "c9ac8f25-dcae-44c4-8b1d-b472eda61203",
+        "name": "Refresco 600ml",
+        "unit": "pz",
+        "stock": 59,
+        "min_stock": 12,
+        "cost_per_unit": 15,
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.902166+00:00"
+      }
+    ],
+    "recipes": [
+      {
+        "id": "2b6cce9f-bad5-4b09-b2f5-94bec7348a3c",
+        "product_id": "26f2d1c9-4b9c-4547-8105-9703658dbe57",
+        "ingredient_id": "99f29d8a-ffce-4704-9b89-1cf593ae314a",
+        "quantity": 0.35,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "ee7e8fb5-c6d4-4767-91f9-bcd5178bc2ab",
+        "product_id": "26f2d1c9-4b9c-4547-8105-9703658dbe57",
+        "ingredient_id": "b83e9841-eda6-4252-8d2f-e21df3d08320",
+        "quantity": 0.15,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "8300bf87-7cd0-4b36-8df6-bb0b760aebd7",
+        "product_id": "26f2d1c9-4b9c-4547-8105-9703658dbe57",
+        "ingredient_id": "c9ac8f25-dcae-44c4-8b1d-b472eda61203",
+        "quantity": 1,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "f5d99c9a-0697-4c57-8fa0-7f896cdbd142",
+        "product_id": "26f2d1c9-4b9c-4547-8105-9703658dbe57",
+        "ingredient_id": "3697876d-a541-44f6-98c5-5c8542984a0c",
+        "quantity": 0.05,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "6e35b699-5155-4297-8ae4-6837afafc94e",
+        "product_id": "3ec245a5-abca-417d-93c0-823e8b8bc5b6",
+        "ingredient_id": "39d41148-05c2-47cb-8142-bd84acb81d12",
+        "quantity": 1,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "b79ac064-462c-4361-a78f-07f7b8650de7",
+        "product_id": "3ec245a5-abca-417d-93c0-823e8b8bc5b6",
+        "ingredient_id": "99f29d8a-ffce-4704-9b89-1cf593ae314a",
+        "quantity": 0.28,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "66621478-ec09-46c3-aa8a-648f80482b53",
+        "product_id": "3ec245a5-abca-417d-93c0-823e8b8bc5b6",
+        "ingredient_id": "f42f0cb5-bf04-4acd-97d5-9ede257bd0b1",
+        "quantity": 0.07,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "be6842d0-4373-423f-8918-589ee53c59ab",
+        "product_id": "3ec245a5-abca-417d-93c0-823e8b8bc5b6",
+        "ingredient_id": "793219e3-dbe2-4266-91a8-854c7c75de81",
+        "quantity": 0.05,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "3f8b26a2-7369-4e29-9a1c-37c8c0754e4b",
+        "product_id": "3ec245a5-abca-417d-93c0-823e8b8bc5b6",
+        "ingredient_id": "44f2e504-c45f-43ea-b8b0-ad5e4d7873d0",
+        "quantity": 0.06,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "081f0069-7f4b-4c4d-a865-009e3d201147",
+        "product_id": "3ec245a5-abca-417d-93c0-823e8b8bc5b6",
+        "ingredient_id": "52db2ee5-cf2b-42a0-bb81-d77d03663fdb",
+        "quantity": 0.18,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "5befda83-6644-4b00-ae6e-92871853dad0",
+        "product_id": "3ec245a5-abca-417d-93c0-823e8b8bc5b6",
+        "ingredient_id": "3697876d-a541-44f6-98c5-5c8542984a0c",
+        "quantity": 0.1,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "951aa4e5-a858-4a96-9e35-2befd87d49ba",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "ingredient_id": "39d41148-05c2-47cb-8142-bd84acb81d12",
+        "quantity": 1,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "6fb78d07-1362-40b9-aaa7-ad1be1d69895",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "ingredient_id": "99f29d8a-ffce-4704-9b89-1cf593ae314a",
+        "quantity": 0.28,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "31cac59b-1559-4773-83fc-3d8f50e569a5",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "ingredient_id": "f42f0cb5-bf04-4acd-97d5-9ede257bd0b1",
+        "quantity": 0.07,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "9bde4d5f-2966-483a-8a9d-0e9755a991e8",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "ingredient_id": "793219e3-dbe2-4266-91a8-854c7c75de81",
+        "quantity": 0.05,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "4f4dce2a-f724-4a13-b128-579c907b6333",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "ingredient_id": "44f2e504-c45f-43ea-b8b0-ad5e4d7873d0",
+        "quantity": 0.06,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "1e18c641-879c-4dde-bc3e-9db54ccd654f",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "ingredient_id": "52db2ee5-cf2b-42a0-bb81-d77d03663fdb",
+        "quantity": 0.18,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "191efebe-e8e0-4fe0-9289-dad7baebd2e1",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "ingredient_id": "c9ac8f25-dcae-44c4-8b1d-b472eda61203",
+        "quantity": 1,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "81d5caca-16e2-4809-8919-ae761f382e7e",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "ingredient_id": "3697876d-a541-44f6-98c5-5c8542984a0c",
+        "quantity": 0.1,
+        "created_at": "2026-11-12T20:07:19.689078+00:00"
+      },
+      {
+        "id": "195ef77b-0655-4187-9aef-26a7ebef2999",
+        "product_id": "794ffff1-1b54-4379-a71e-6a16d52122ed",
+        "ingredient_id": "6f1c024b-9483-4025-9483-41d5f98471ca",
+        "quantity": 1,
+        "created_at": "2026-11-13T00:39:12.62168+00:00"
+      },
+      {
+        "id": "2d433c72-8100-4030-a6e1-1c4090901bab",
+        "product_id": "794ffff1-1b54-4379-a71e-6a16d52122ed",
+        "ingredient_id": "a81ca405-31cb-4a1c-b79a-51736affdf50",
+        "quantity": 0.2,
+        "created_at": "2026-11-13T00:39:12.62168+00:00"
+      },
+      {
+        "id": "9dc7400a-9345-456f-bfef-991dda21d30d",
+        "product_id": "794ffff1-1b54-4379-a71e-6a16d52122ed",
+        "ingredient_id": "f42f0cb5-bf04-4acd-97d5-9ede257bd0b1",
+        "quantity": 0.06,
+        "created_at": "2026-11-13T00:39:12.62168+00:00"
+      },
+      {
+        "id": "715ffa0f-64b7-477b-9b2d-bc9befa1974f",
+        "product_id": "794ffff1-1b54-4379-a71e-6a16d52122ed",
+        "ingredient_id": "793219e3-dbe2-4266-91a8-854c7c75de81",
+        "quantity": 0.04,
+        "created_at": "2026-11-13T00:39:12.62168+00:00"
+      },
+      {
+        "id": "b07668cd-1dff-48b7-8b8f-d8f692cb9787",
+        "product_id": "794ffff1-1b54-4379-a71e-6a16d52122ed",
+        "ingredient_id": "44f2e504-c45f-43ea-b8b0-ad5e4d7873d0",
+        "quantity": 0.05,
+        "created_at": "2026-11-13T00:39:12.62168+00:00"
+      },
+      {
+        "id": "16b0a04f-2df2-445d-87ca-c24d2c80b291",
+        "product_id": "794ffff1-1b54-4379-a71e-6a16d52122ed",
+        "ingredient_id": "d0b025d8-a059-4f00-878d-2a594519742c",
+        "quantity": 0.04,
+        "created_at": "2026-11-13T00:39:12.62168+00:00"
+      },
+      {
+        "id": "5d7ef006-cff4-4c82-8f49-a40932c696ad",
+        "product_id": "794ffff1-1b54-4379-a71e-6a16d52122ed",
+        "ingredient_id": "fddeba8b-d9c0-4013-9f40-a71de399308c",
+        "quantity": 0.05,
+        "created_at": "2026-11-13T00:39:12.62168+00:00"
+      },
+      {
+        "id": "3109ea43-eafe-4f8d-8805-add6634debea",
+        "product_id": "d794c1d3-4cb3-4923-8405-6621e6ce38f3",
+        "ingredient_id": "6f1c024b-9483-4025-9483-41d5f98471ca",
+        "quantity": 1,
+        "created_at": "2026-11-13T00:39:13.03358+00:00"
+      },
+      {
+        "id": "ab6bdaf5-5eba-4de0-9df5-fc2902dbe6b6",
+        "product_id": "d794c1d3-4cb3-4923-8405-6621e6ce38f3",
+        "ingredient_id": "99f29d8a-ffce-4704-9b89-1cf593ae314a",
+        "quantity": 0.25,
+        "created_at": "2026-11-13T00:39:13.03358+00:00"
+      },
+      {
+        "id": "69c8e038-1be3-41fe-b634-f1e497ae6c43",
+        "product_id": "d794c1d3-4cb3-4923-8405-6621e6ce38f3",
+        "ingredient_id": "f42f0cb5-bf04-4acd-97d5-9ede257bd0b1",
+        "quantity": 0.06,
+        "created_at": "2026-11-13T00:39:13.03358+00:00"
+      },
+      {
+        "id": "36e67ebf-5629-4222-93e5-cb1130548af4",
+        "product_id": "d794c1d3-4cb3-4923-8405-6621e6ce38f3",
+        "ingredient_id": "d0b025d8-a059-4f00-878d-2a594519742c",
+        "quantity": 0.05,
+        "created_at": "2026-11-13T00:39:13.03358+00:00"
+      },
+      {
+        "id": "0e36e2b2-24e6-46ce-8274-a88950209263",
+        "product_id": "d794c1d3-4cb3-4923-8405-6621e6ce38f3",
+        "ingredient_id": "44f2e504-c45f-43ea-b8b0-ad5e4d7873d0",
+        "quantity": 0.05,
+        "created_at": "2026-11-13T00:39:13.03358+00:00"
+      },
+      {
+        "id": "ae110525-ced5-476c-b147-b3007a1faf98",
+        "product_id": "d794c1d3-4cb3-4923-8405-6621e6ce38f3",
+        "ingredient_id": "fddeba8b-d9c0-4013-9f40-a71de399308c",
+        "quantity": 0.06,
+        "created_at": "2026-11-13T00:39:13.03358+00:00"
+      }
+    ],
+    "customers": [
+      {
+        "id": "9b3fbc6d-e5a3-47e8-ab57-6d63b1a7ea53",
+        "name": "Leticia Gutierrez",
+        "phone": "6566421966",
+        "email": null,
+        "address": "Rivera de la hoya 2339",
+        "active": true,
+        "created_at": "2026-12-02T05:49:31.878054+00:00"
+      }
+    ],
+    "sales": [
+      {
+        "id": "c35bf009-7933-4e83-a4f1-22c105e455d2",
+        "customer_id": null,
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "subtotal": 45,
+        "tax": 7.2,
+        "total": 52.2,
+        "payment_method": "cash",
+        "amount_received": null,
+        "change_given": null,
+        "status": "completed",
+        "notes": "",
+        "created_at": "2026-12-09T00:59:50.903518+00:00",
+        "client_ref": "5678c507-620c-4025-a354-4eb4b580e4fd",
+        "allow_negative_stock": false,
+        "order_id": null,
+        "source": "pos"
+      },
+      {
+        "id": "71826add-219c-4479-be43-1f788cdcc7c9",
+        "customer_id": null,
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "subtotal": 200,
+        "tax": 32,
+        "total": 232,
+        "payment_method": "card",
+        "amount_received": null,
+        "change_given": null,
+        "status": "completed",
+        "notes": "",
+        "created_at": "2026-12-09T01:00:18.794173+00:00",
+        "client_ref": "357c402c-5679-467a-8ab1-5ba556183780",
+        "allow_negative_stock": false,
+        "order_id": null,
+        "source": "pos"
+      }
+    ],
+    "sale_items": [
+      {
+        "id": "7a14ba97-4de6-404d-9998-a34ac888180f",
+        "sale_id": "c35bf009-7933-4e83-a4f1-22c105e455d2",
+        "product_id": "d794c1d3-4cb3-4923-8405-6621e6ce38f3",
+        "quantity": 1,
+        "unit_price": 45,
+        "total": 45
+      },
+      {
+        "id": "88d64aa2-e3c4-4d58-ae19-b40a8d1c013f",
+        "sale_id": "71826add-219c-4479-be43-1f788cdcc7c9",
+        "product_id": "26f2d1c9-4b9c-4547-8105-9703658dbe57",
+        "quantity": 1,
+        "unit_price": 200,
+        "total": 200
+      }
+    ],
+    "inventory_movements": [
+      {
+        "id": "e8cd68e5-9faa-4517-b319-641689c0365c",
+        "ingredient_id": "44f2e504-c45f-43ea-b8b0-ad5e4d7873d0",
+        "quantity": -0.05,
+        "type": "sale",
+        "reason": "Venta #c35bf009",
+        "reference_id": "c35bf009-7933-4e83-a4f1-22c105e455d2",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T00:59:51.018867+00:00"
+      },
+      {
+        "id": "a4d2640f-9e67-4df1-a4c3-594ea193f65e",
+        "ingredient_id": "6f1c024b-9483-4025-9483-41d5f98471ca",
+        "quantity": -1,
+        "type": "sale",
+        "reason": "Venta #c35bf009",
+        "reference_id": "c35bf009-7933-4e83-a4f1-22c105e455d2",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T00:59:51.018867+00:00"
+      },
+      {
+        "id": "21e3db58-f261-4049-8569-40933e70bffe",
+        "ingredient_id": "99f29d8a-ffce-4704-9b89-1cf593ae314a",
+        "quantity": -0.25,
+        "type": "sale",
+        "reason": "Venta #c35bf009",
+        "reference_id": "c35bf009-7933-4e83-a4f1-22c105e455d2",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T00:59:51.018867+00:00"
+      },
+      {
+        "id": "a3236461-75b6-4c1e-b643-348046bc9085",
+        "ingredient_id": "d0b025d8-a059-4f00-878d-2a594519742c",
+        "quantity": -0.05,
+        "type": "sale",
+        "reason": "Venta #c35bf009",
+        "reference_id": "c35bf009-7933-4e83-a4f1-22c105e455d2",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T00:59:51.018867+00:00"
+      },
+      {
+        "id": "a8e615ae-0e0a-4296-bc72-ffa9d6127a62",
+        "ingredient_id": "f42f0cb5-bf04-4acd-97d5-9ede257bd0b1",
+        "quantity": -0.06,
+        "type": "sale",
+        "reason": "Venta #c35bf009",
+        "reference_id": "c35bf009-7933-4e83-a4f1-22c105e455d2",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T00:59:51.018867+00:00"
+      },
+      {
+        "id": "18939514-b7c9-419e-8747-d64541d36869",
+        "ingredient_id": "fddeba8b-d9c0-4013-9f40-a71de399308c",
+        "quantity": -0.06,
+        "type": "sale",
+        "reason": "Venta #c35bf009",
+        "reference_id": "c35bf009-7933-4e83-a4f1-22c105e455d2",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T00:59:51.018867+00:00"
+      },
+      {
+        "id": "5d8fcbaf-bcb1-444f-aa30-93d57fc92917",
+        "ingredient_id": "3697876d-a541-44f6-98c5-5c8542984a0c",
+        "quantity": -0.05,
+        "type": "sale",
+        "reason": "Venta #71826add",
+        "reference_id": "71826add-219c-4479-be43-1f788cdcc7c9",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T01:00:18.899086+00:00"
+      },
+      {
+        "id": "891968d9-6850-4c4d-9591-ea3e45163c95",
+        "ingredient_id": "99f29d8a-ffce-4704-9b89-1cf593ae314a",
+        "quantity": -0.35,
+        "type": "sale",
+        "reason": "Venta #71826add",
+        "reference_id": "71826add-219c-4479-be43-1f788cdcc7c9",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T01:00:18.899086+00:00"
+      },
+      {
+        "id": "f4ba25a5-342c-42b6-b474-1bcdb8ddfab2",
+        "ingredient_id": "b83e9841-eda6-4252-8d2f-e21df3d08320",
+        "quantity": -0.15,
+        "type": "sale",
+        "reason": "Venta #71826add",
+        "reference_id": "71826add-219c-4479-be43-1f788cdcc7c9",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T01:00:18.899086+00:00"
+      },
+      {
+        "id": "06d622e2-4223-496f-a3fc-a8a5f781ac95",
+        "ingredient_id": "c9ac8f25-dcae-44c4-8b1d-b472eda61203",
+        "quantity": -1,
+        "type": "sale",
+        "reason": "Venta #71826add",
+        "reference_id": "71826add-219c-4479-be43-1f788cdcc7c9",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "created_at": "2026-12-09T01:00:18.899086+00:00"
+      }
+    ],
+    "expense_categories": [
+      {
+        "id": "d9b31a8e-9e1d-46a0-ba4d-cd041fba339c",
+        "name": "Insumos",
+        "description": "Compra de ingredientes e insumos",
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.798261+00:00"
+      },
+      {
+        "id": "e4966b35-fcec-477d-9dc6-530c8eb691a2",
+        "name": "Renta",
+        "description": "Renta del local",
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.798261+00:00"
+      },
+      {
+        "id": "457460d8-8f9e-47bf-87e2-52e951019978",
+        "name": "Servicios",
+        "description": "Luz, agua, internet",
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.798261+00:00"
+      },
+      {
+        "id": "2addf9b2-0df1-4da9-8336-66a92e2329ad",
+        "name": "Nómina",
+        "description": "Sueldos del personal",
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.798261+00:00"
+      },
+      {
+        "id": "56f09d85-72c2-493a-b715-3b6eb0cd9f79",
+        "name": "Otros",
+        "description": "Gastos diversos",
+        "active": true,
+        "created_at": "2026-11-12T20:06:49.798261+00:00"
+      }
+    ],
+    "expenses": [],
+    "orders": [
+      {
+        "id": "81079806-359f-4f40-b7db-bae993e5719b",
+        "order_number": "D-F5D5E0",
+        "user_id": null,
+        "customer_id": null,
+        "customer_name": "Timoteo",
+        "customer_phone": "6568216628",
+        "customer_email": null,
+        "delivery_method": "delivery",
+        "delivery_address": "Riveras de Loreto 445",
+        "delivery_notes": null,
+        "payment_method": "cash",
+        "payment_status": "pending",
+        "payment_reference": "D-F5D5E0",
+        "payment_proof_url": null,
+        "status": "on_the_way",
+        "subtotal": 310,
+        "delivery_fee": 0,
+        "tax": 49.6,
+        "total": 359.6,
+        "notes": null,
+        "guest_token": "2c8335d5-e6f0-4745-a1e4-e51c49389c14",
+        "created_at": "2026-12-02T01:48:19.290364+00:00",
+        "updated_at": "2026-12-02T01:53:37.622+00:00",
+        "sale_id": null
+      },
+      {
+        "id": "1a20902c-c105-4af2-a74b-e963628799c2",
+        "order_number": "D-378989",
+        "user_id": null,
+        "customer_id": "9b3fbc6d-e5a3-47e8-ab57-6d63b1a7ea53",
+        "customer_name": "Leticia Gutierrez",
+        "customer_phone": "6566421966",
+        "customer_email": null,
+        "delivery_method": "delivery",
+        "delivery_address": "Rivera de la hoya 2339",
+        "delivery_notes": null,
+        "payment_method": "transfer",
+        "payment_status": "pending",
+        "payment_reference": "D-378989",
+        "payment_proof_url": null,
+        "status": "received",
+        "subtotal": 155,
+        "delivery_fee": 0,
+        "tax": 24.8,
+        "total": 179.8,
+        "notes": null,
+        "guest_token": "ff63f6e9-b7da-4bf1-9301-655e27af8aa8",
+        "created_at": "2026-12-02T05:49:31.95558+00:00",
+        "updated_at": "2026-12-02T05:49:31.95558+00:00",
+        "sale_id": null
+      },
+      {
+        "id": "d83002f2-d8c2-4561-9dec-5f0bc8382af0",
+        "order_number": "D-81991A",
+        "user_id": null,
+        "customer_id": null,
+        "customer_name": "Administrador",
+        "customer_phone": "6565651803",
+        "customer_email": "admin@negocio.com",
+        "delivery_method": "pickup",
+        "delivery_address": null,
+        "delivery_notes": "sin comentario",
+        "payment_method": "transfer",
+        "payment_status": "pending",
+        "payment_reference": "D-81991A",
+        "payment_proof_url": null,
+        "status": "received",
+        "subtotal": 125,
+        "delivery_fee": 0,
+        "tax": 20,
+        "total": 145,
+        "notes": null,
+        "guest_token": "d799581f-67ab-4e4b-910c-dbd20ba8fa48",
+        "created_at": "2026-11-24T17:03:00.663292+00:00",
+        "updated_at": "2026-11-24T17:03:00.663292+00:00",
+        "sale_id": null
+      }
+    ],
+    "order_items": [
+      {
+        "id": "37bdaca5-e0f5-474b-9e6d-a342c4ec2a90",
+        "order_id": "d83002f2-d8c2-4561-9dec-5f0bc8382af0",
+        "product_id": "3ec245a5-abca-417d-93c0-823e8b8bc5b6",
+        "name": "Burger Monster",
+        "unit_price": 125,
+        "quantity": 1,
+        "total": 125,
+        "created_at": "2026-11-24T17:03:00.737806+00:00"
+      },
+      {
+        "id": "2f4e2ed5-e368-4acc-a8f5-771fc534e2d2",
+        "order_id": "81079806-359f-4f40-b7db-bae993e5719b",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "name": "Burger Combo",
+        "unit_price": 155,
+        "quantity": 2,
+        "total": 310,
+        "created_at": "2026-12-02T01:48:19.358868+00:00"
+      },
+      {
+        "id": "84e039b0-989a-433f-9633-217394b9f367",
+        "order_id": "1a20902c-c105-4af2-a74b-e963628799c2",
+        "product_id": "1b4cdcf3-1240-489a-84ec-d3256929ddc9",
+        "name": "Burger Combo",
+        "unit_price": 155,
+        "quantity": 1,
+        "total": 155,
+        "created_at": "2026-12-02T05:49:32.026904+00:00"
+      }
+    ],
+    "order_status_history": [
+      {
+        "id": "139d98db-155d-4846-a883-bf36eb55e364",
+        "order_id": "81079806-359f-4f40-b7db-bae993e5719b",
+        "field": "status",
+        "from_value": "received",
+        "to_value": "preparing",
+        "changed_by": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "created_at": "2026-12-02T01:49:57.373997+00:00"
+      },
+      {
+        "id": "98f022c2-7c4a-49f7-8fb8-9a803f660dfb",
+        "order_id": "81079806-359f-4f40-b7db-bae993e5719b",
+        "field": "status",
+        "from_value": "preparing",
+        "to_value": "on_the_way",
+        "changed_by": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "created_at": "2026-12-02T01:53:37.736901+00:00"
+      }
+    ],
+    "delivery_zones": [],
+    "payment_methods": [],
+    "store_settings": [
+      {
+        "id": 1,
+        "store_name": "DAENERYS FAST FOOD & GRILL",
+        "store_tagline": "El sabor que deja huella.",
+        "logo_url": "https://nyxzorqzcucjmzdzkkig.supabase.co/storage/v1/object/public/store-assets/store/1796013582383-ntazdy.png",
+        "phone": "",
+        "whatsapp": "6565651803",
+        "address": "",
+        "delivery_enabled": true,
+        "pickup_enabled": true,
+        "delivery_fee": 0,
+        "delivery_zones": null,
+        "bank_name": "Santander",
+        "bank_account_name": "Sabino Estrada Leal",
+        "bank_clabe": "014164569396879114",
+        "bank_account_number": "56939687911",
+        "transfer_instructions": "",
+        "cash_enabled": true,
+        "transfer_enabled": true,
+        "mercadopago_enabled": true,
+        "updated_at": "2026-12-02T05:27:00.178+00:00",
+        "business_description": "",
+        "business_hours": "",
+        "business_email": "",
+        "social_facebook": "",
+        "social_instagram": "",
+        "social_tiktok": "",
+        "banner_url": "https://nyxzorqzcucjmzdzkkig.supabase.co/storage/v1/object/public/store-assets/store/1796058379492-8puzep.png",
+        "announcement": "🍔 **¡VIERNES DE HAMBURGUESAS Y SÁBADO DE BURRITOS!** 🌯\n\nEn **DAENERYS** tenemos algo delicioso preparado para ti.\n\n📅 **VIERNES:** Hamburguesas 🍔  \n📅 **SÁBADO:** Burritos 🌯\n\n📢 ¡Haz tu pedido con anticipación y asegura el tuyo!\n\nGracias por tu preferencia. ❤️\n\n**DAENERYS – Tu antojo, nuestra especialidad.**",
+        "cover_image_url": "https://nyxzorqzcucjmzdzkkig.supabase.co/storage/v1/object/public/store-assets/store/1796058748447-pqnc6q.png",
+        "theme_color": "#D4A64A",
+        "store_open": true,
+        "tax_rate": 0.16,
+        "currency": "MXN",
+        "timezone": "America/Juarez, Chihuahua_City",
+        "order_prefix": "D-",
+        "prep_time_minutes": 20
+      }
+    ],
+    "geofences": [],
+    "geofence_events": [],
+    "users": [
+      {
+        "id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "name": "Sabino Estrada Leal",
+        "email": "sabiestrada@hotmail.com",
+        "role": "admin",
+        "active": true,
+        "created_at": "2026-11-12T21:12:13.093817+00:00"
+      },
+      {
+        "id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "name": "Sabino Estrada Leal",
+        "email": "sabiteradas@gmail.com",
+        "role": "cajero",
+        "active": true,
+        "created_at": "2026-11-19T21:20:43.51408+00:00"
+      },
+      {
+        "id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "name": "Administrador",
+        "email": "admin@daenerys.com",
+        "role": "admin",
+        "active": true,
+        "created_at": "2026-11-12T20:34:17.205097+00:00"
+      },
+      {
+        "id": "941b144b-3219-47f3-9b4b-ef178e538613",
+        "name": "Cliente Demo",
+        "email": "cliente@daenerys.com",
+        "role": "cliente",
+        "active": true,
+        "created_at": "2026-11-24T18:19:23.016233+00:00"
+      }
+    ],
+    "activity_log": [
+      {
+        "id": "6d98a5d5-7838-4c02-bf37-f3fe71ded8a8",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "settings.update",
+        "entity": "store_settings",
+        "entity_id": "1",
+        "details": {
+          "keys": [
+            "store_name",
+            "store_tagline",
+            "logo_url",
+            "banner_url",
+            "announcement",
+            "business_description",
+            "business_hours",
+            "business_email",
+            "social_facebook",
+            "social_instagram",
+            "social_tiktok",
+            "phone",
+            "whatsapp",
+            "address",
+            "delivery_enabled",
+            "pickup_enabled",
+            "delivery_fee",
+            "bank_name",
+            "bank_account_name",
+            "bank_clabe",
+            "bank_account_number",
+            "transfer_instructions",
+            "cash_enabled",
+            "transfer_enabled",
+            "mercadopago_enabled",
+            "cover_image_url",
+            "theme_color",
+            "store_open",
+            "tax_rate",
+            "currency",
+            "timezone",
+            "order_prefix",
+            "prep_time_minutes"
+          ]
+        },
+        "created_at": "2026-11-30T04:42:00.637712+00:00"
+      },
+      {
+        "id": "c583427c-be4f-4bf3-8c9d-4b267f4149a5",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.delete",
+        "entity": "orders",
+        "entity_id": "64beca33-badf-4ce8-ba6a-bd8f9537d987",
+        "details": {
+          "order_number": "D-891B84"
+        },
+        "created_at": "2026-11-30T04:44:35.307604+00:00"
+      },
+      {
+        "id": "d81a82a1-a72e-4b84-89f2-0c440ffb5fd0",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.delete",
+        "entity": "orders",
+        "entity_id": "21570a0d-38d3-464a-8939-b47640197917",
+        "details": {
+          "order_number": "D-5AA288"
+        },
+        "created_at": "2026-11-30T04:44:43.871456+00:00"
+      },
+      {
+        "id": "4be8442b-10be-4053-bfea-db0b42356485",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.delete",
+        "entity": "orders",
+        "entity_id": "7e59ef2e-20c8-49c1-9c6f-dfd1c2854257",
+        "details": {
+          "order_number": "D-A47F2C"
+        },
+        "created_at": "2026-11-30T04:44:47.61088+00:00"
+      },
+      {
+        "id": "9f8403c3-c9c8-43c3-bd82-ae1901d8e95e",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "settings.update",
+        "entity": "store_settings",
+        "entity_id": "1",
+        "details": {
+          "keys": [
+            "store_name",
+            "store_tagline",
+            "logo_url",
+            "banner_url",
+            "announcement",
+            "business_description",
+            "business_hours",
+            "business_email",
+            "social_facebook",
+            "social_instagram",
+            "social_tiktok",
+            "phone",
+            "whatsapp",
+            "address",
+            "delivery_enabled",
+            "pickup_enabled",
+            "delivery_fee",
+            "bank_name",
+            "bank_account_name",
+            "bank_clabe",
+            "bank_account_number",
+            "transfer_instructions",
+            "cash_enabled",
+            "transfer_enabled",
+            "mercadopago_enabled",
+            "cover_image_url",
+            "theme_color",
+            "store_open",
+            "tax_rate",
+            "currency",
+            "timezone",
+            "order_prefix",
+            "prep_time_minutes"
+          ]
+        },
+        "created_at": "2026-11-30T17:07:27.074383+00:00"
+      },
+      {
+        "id": "6e5e26b6-fdc5-40a3-82b9-0aa8b3e93f67",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "settings.update",
+        "entity": "store_settings",
+        "entity_id": "1",
+        "details": {
+          "keys": [
+            "store_name",
+            "store_tagline",
+            "logo_url",
+            "banner_url",
+            "announcement",
+            "business_description",
+            "business_hours",
+            "business_email",
+            "social_facebook",
+            "social_instagram",
+            "social_tiktok",
+            "phone",
+            "whatsapp",
+            "address",
+            "delivery_enabled",
+            "pickup_enabled",
+            "delivery_fee",
+            "bank_name",
+            "bank_account_name",
+            "bank_clabe",
+            "bank_account_number",
+            "transfer_instructions",
+            "cash_enabled",
+            "transfer_enabled",
+            "mercadopago_enabled",
+            "cover_image_url",
+            "theme_color",
+            "store_open",
+            "tax_rate",
+            "currency",
+            "timezone",
+            "order_prefix",
+            "prep_time_minutes"
+          ]
+        },
+        "created_at": "2026-11-30T17:12:35.714497+00:00"
+      },
+      {
+        "id": "d56974c6-7655-4737-9cb9-a4f7d5a2988a",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "settings.update",
+        "entity": "store_settings",
+        "entity_id": "1",
+        "details": {
+          "keys": [
+            "store_name",
+            "store_tagline",
+            "logo_url",
+            "banner_url",
+            "announcement",
+            "business_description",
+            "business_hours",
+            "business_email",
+            "social_facebook",
+            "social_instagram",
+            "social_tiktok",
+            "phone",
+            "whatsapp",
+            "address",
+            "delivery_enabled",
+            "pickup_enabled",
+            "delivery_fee",
+            "bank_name",
+            "bank_account_name",
+            "bank_clabe",
+            "bank_account_number",
+            "transfer_instructions",
+            "cash_enabled",
+            "transfer_enabled",
+            "mercadopago_enabled",
+            "cover_image_url",
+            "theme_color",
+            "store_open",
+            "tax_rate",
+            "currency",
+            "timezone",
+            "order_prefix",
+            "prep_time_minutes"
+          ]
+        },
+        "created_at": "2026-12-01T00:25:47.221755+00:00"
+      },
+      {
+        "id": "babdac9c-f995-4c9f-a964-bd2d1aa9f607",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.status",
+        "entity": "orders",
+        "entity_id": "81079806-359f-4f40-b7db-bae993e5719b",
+        "details": {
+          "to": "preparing",
+          "from": "received",
+          "order_number": "D-F5D5E0"
+        },
+        "created_at": "2026-12-02T01:49:57.420507+00:00"
+      },
+      {
+        "id": "f8447543-7101-446e-be74-7a31d64f4284",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.status",
+        "entity": "orders",
+        "entity_id": "81079806-359f-4f40-b7db-bae993e5719b",
+        "details": {
+          "to": "on_the_way",
+          "from": "preparing",
+          "order_number": "D-F5D5E0"
+        },
+        "created_at": "2026-12-02T01:53:37.800029+00:00"
+      },
+      {
+        "id": "1c2e5f99-7316-470f-92d8-2612b7337ade",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.status",
+        "entity": "orders",
+        "entity_id": "33c73e59-19de-4878-b523-07c2fbd13041",
+        "details": {
+          "to": "ready",
+          "from": "received",
+          "order_number": "D-FF0499"
+        },
+        "created_at": "2026-12-02T01:57:08.802756+00:00"
+      },
+      {
+        "id": "7665181a-75a3-442d-8e20-873e6cf0a4fc",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.status",
+        "entity": "orders",
+        "entity_id": "33c73e59-19de-4878-b523-07c2fbd13041",
+        "details": {
+          "to": "preparing",
+          "from": "ready",
+          "order_number": "D-FF0499"
+        },
+        "created_at": "2026-12-02T01:57:09.682989+00:00"
+      },
+      {
+        "id": "0c3d6b8e-cf1e-4c10-a651-fba8391b1696",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.status",
+        "entity": "orders",
+        "entity_id": "33c73e59-19de-4878-b523-07c2fbd13041",
+        "details": {
+          "to": "on_the_way",
+          "from": "preparing",
+          "order_number": "D-FF0499"
+        },
+        "created_at": "2026-12-02T01:57:19.873673+00:00"
+      },
+      {
+        "id": "33fb8423-e18c-4f54-b6f4-9c45a63bbce9",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.payment_status",
+        "entity": "orders",
+        "entity_id": "33c73e59-19de-4878-b523-07c2fbd13041",
+        "details": {
+          "to": "review",
+          "from": "pending",
+          "order_number": "D-FF0499"
+        },
+        "created_at": "2026-12-02T01:57:23.567478+00:00"
+      },
+      {
+        "id": "54f58c63-f55f-479b-978a-12d2238e5c06",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.delete",
+        "entity": "orders",
+        "entity_id": "af1012c1-7af8-4d93-bc77-d45f83e4c16b",
+        "details": {
+          "order_number": "D-FB07F4"
+        },
+        "created_at": "2026-12-02T02:01:52.393949+00:00"
+      },
+      {
+        "id": "0f9eb73f-bb2f-419a-ac83-aa697206c005",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "order.delete",
+        "entity": "orders",
+        "entity_id": "33c73e59-19de-4878-b523-07c2fbd13041",
+        "details": {
+          "order_number": "D-FF0499"
+        },
+        "created_at": "2026-12-02T02:01:57.084634+00:00"
+      },
+      {
+        "id": "21db4818-373f-4954-bff0-2ee186f78cd2",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "settings.update",
+        "entity": "store_settings",
+        "entity_id": "1",
+        "details": {
+          "keys": [
+            "store_name",
+            "store_tagline",
+            "logo_url",
+            "banner_url",
+            "announcement",
+            "business_description",
+            "business_hours",
+            "business_email",
+            "social_facebook",
+            "social_instagram",
+            "social_tiktok",
+            "phone",
+            "whatsapp",
+            "address",
+            "delivery_enabled",
+            "pickup_enabled",
+            "delivery_fee",
+            "bank_name",
+            "bank_account_name",
+            "bank_clabe",
+            "bank_account_number",
+            "transfer_instructions",
+            "cash_enabled",
+            "transfer_enabled",
+            "mercadopago_enabled",
+            "cover_image_url",
+            "theme_color",
+            "store_open",
+            "tax_rate",
+            "currency",
+            "timezone",
+            "order_prefix",
+            "prep_time_minutes"
+          ]
+        },
+        "created_at": "2026-12-02T05:26:49.39942+00:00"
+      },
+      {
+        "id": "ce11f766-8281-4818-993e-dbae168b92b3",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "action": "settings.update",
+        "entity": "store_settings",
+        "entity_id": "1",
+        "details": {
+          "keys": [
+            "store_name",
+            "store_tagline",
+            "logo_url",
+            "banner_url",
+            "announcement",
+            "business_description",
+            "business_hours",
+            "business_email",
+            "social_facebook",
+            "social_instagram",
+            "social_tiktok",
+            "phone",
+            "whatsapp",
+            "address",
+            "delivery_enabled",
+            "pickup_enabled",
+            "delivery_fee",
+            "bank_name",
+            "bank_account_name",
+            "bank_clabe",
+            "bank_account_number",
+            "transfer_instructions",
+            "cash_enabled",
+            "transfer_enabled",
+            "mercadopago_enabled",
+            "cover_image_url",
+            "theme_color",
+            "store_open",
+            "tax_rate",
+            "currency",
+            "timezone",
+            "order_prefix",
+            "prep_time_minutes"
+          ]
+        },
+        "created_at": "2026-12-02T05:27:00.382985+00:00"
+      }
+    ],
+    "access_log": [
+      {
+        "id": "60451331-771d-4cef-abea-51200e4275d7",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T00:59:56.430027+00:00"
+      },
+      {
+        "id": "196d7471-e6c3-4402-bf37-35126f2baa11",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:00:22.496412+00:00"
+      },
+      {
+        "id": "5d38af52-f4fd-43aa-8a6d-1119249f1661",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:00:58.67838+00:00"
+      },
+      {
+        "id": "3169f342-8800-4c50-b08a-a7c1950c28ac",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:06:50.382058+00:00"
+      },
+      {
+        "id": "607539fa-d70a-41d5-9fe2-4d203cafdc25",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:13:52.836842+00:00"
+      },
+      {
+        "id": "eae29a56-27a5-4161-b0e9-a535920330d8",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:14:49.565441+00:00"
+      },
+      {
+        "id": "8e60a949-3668-44c3-962e-9927d5700d6c",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:15:06.169125+00:00"
+      },
+      {
+        "id": "d17e52b7-b266-4b4b-baba-5a74da0a1fcb",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:16:30.734205+00:00"
+      },
+      {
+        "id": "82c8a4a2-93f7-4267-990b-11c7cde2ca0d",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:17:28.438708+00:00"
+      },
+      {
+        "id": "3eec9ae8-dda7-4f51-b7be-cd3de8ed2d0b",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:19:08.755478+00:00"
+      },
+      {
+        "id": "6ade6e05-8f63-4a4f-b173-fcd99a037904",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:20:16.586767+00:00"
+      },
+      {
+        "id": "30cf2665-11a5-40d3-a6b9-20d143337c7d",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:20:40.759334+00:00"
+      },
+      {
+        "id": "c976fa26-2804-4739-9f67-efda6fbe6285",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:21:08.481431+00:00"
+      },
+      {
+        "id": "4587c3e1-bde2-4daa-b883-71f15d4cbd5b",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:22:06.384051+00:00"
+      },
+      {
+        "id": "2e2c4498-419d-4f8d-ac57-b3ca3158a6e7",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:24:19.840142+00:00"
+      },
+      {
+        "id": "d541cc09-ea66-476d-bee5-f4e0b5e854f8",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:25:13.971763+00:00"
+      },
+      {
+        "id": "3b697fde-4e87-4a5d-a061-f6d4fde3cf1b",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:44:43.559517+00:00"
+      },
+      {
+        "id": "5e323a8b-e31c-46a9-ac7e-e8db34c4d467",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:44:59.610149+00:00"
+      },
+      {
+        "id": "11a5913e-990b-415e-bcff-9724fd5057b3",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.74.65",
+        "created_at": "2026-12-03T01:46:17.385761+00:00"
+      },
+      {
+        "id": "42c0319a-92da-4b90-9952-5d7298df4c96",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:28:05.119718+00:00"
+      },
+      {
+        "id": "f3db398a-c93c-4ad5-8eae-2722944dddf1",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:28:37.566472+00:00"
+      },
+      {
+        "id": "82078638-3dbc-4fc4-80a9-915ba0223b4e",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:28:48.736912+00:00"
+      },
+      {
+        "id": "2d34b5c0-454e-4fb0-9621-98f5783617a9",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:31:39.290469+00:00"
+      },
+      {
+        "id": "66017ecb-6e90-4451-bd08-469af5674835",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:32:10.757357+00:00"
+      },
+      {
+        "id": "8864e531-4436-45d4-8170-98318a101f86",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:32:29.343279+00:00"
+      },
+      {
+        "id": "b4f529b9-d95a-4b6e-b101-78516b23cd95",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:33:50.196045+00:00"
+      },
+      {
+        "id": "192856bc-0dc3-4c7f-8734-5422923174ec",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:34:54.811054+00:00"
+      },
+      {
+        "id": "794205a1-e2d2-467c-82fe-f15fc91440d9",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:35:34.921195+00:00"
+      },
+      {
+        "id": "3da070c5-52b6-4b76-ab91-482444d50524",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T03:35:54.622189+00:00"
+      },
+      {
+        "id": "aa4b1913-1703-43be-b930-7224d2849580",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T08:21:38.495137+00:00"
+      },
+      {
+        "id": "fef8a542-ce31-4b14-a3cd-870107a352cd",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "ip": "68.64.224.94",
+        "created_at": "2026-12-06T08:22:19.985199+00:00"
+      },
+      {
+        "id": "0fd0d5c9-8ec5-4621-a93f-87ea91c1aace",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T00:59:29.345633+00:00"
+      },
+      {
+        "id": "90e3b8e0-ce34-4581-8731-09fcd20affe2",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T01:01:40.97183+00:00"
+      },
+      {
+        "id": "9423627c-8bb4-409f-8891-0794f6972152",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T01:02:05.814097+00:00"
+      },
+      {
+        "id": "7291e3d9-734e-46d6-b772-bea21c08d5cf",
+        "user_id": "820880bc-8388-4891-94f7-43332e6aa14e",
+        "user_email": "sabiteradas@gmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "cajero",
+        "event": "logout",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T01:02:31.675387+00:00"
+      },
+      {
+        "id": "7b91c672-84a0-49d7-bb10-5380fcb9db71",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T01:04:27.547603+00:00"
+      },
+      {
+        "id": "8160e8ba-4318-49ff-83bb-c8c5e755e74d",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T01:07:12.621517+00:00"
+      },
+      {
+        "id": "9f9029ce-d27f-49cf-be5f-3cb79c3ef8d4",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T01:07:39.597562+00:00"
+      },
+      {
+        "id": "e05b6741-2e67-4efe-a118-e0200355185f",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T01:50:18.787235+00:00"
+      },
+      {
+        "id": "1cc99f61-c4cb-417c-9e93-15bca4d66a47",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 OPR/140.0.0.0 (Edition std-2)",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T01:50:43.430743+00:00"
+      },
+      {
+        "id": "007a7104-0b8a-495f-976a-4044d24ef872",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:46:01.526426+00:00"
+      },
+      {
+        "id": "ef0f3de8-a3f4-4497-a64a-01ce387db023",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:47:10.80367+00:00"
+      },
+      {
+        "id": "954a4e05-1427-424a-aa26-07955a76f514",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:47:53.743437+00:00"
+      },
+      {
+        "id": "c4448a88-bb5a-47c0-b986-56ab68ac91f3",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:47:57.838635+00:00"
+      },
+      {
+        "id": "00e3ad4b-4dd2-4c88-9f65-2e2aff3586e6",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:48:30.55787+00:00"
+      },
+      {
+        "id": "2d2bf5cb-b243-4171-bf7e-4c10741ed69d",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:51:55.180934+00:00"
+      },
+      {
+        "id": "1731e5a6-3cd0-4d54-9905-064bd915807f",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:52:24.906482+00:00"
+      },
+      {
+        "id": "66864129-2b6c-4ede-8270-fa65831489b9",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:52:29.486033+00:00"
+      },
+      {
+        "id": "02cc21e5-47d8-4f4b-a0ef-fa1b9ba0dd6a",
+        "user_id": "df1c3325-02ca-4033-87ec-cf4e93bf14eb",
+        "user_email": "sabiestrada@hotmail.com",
+        "user_name": "Sabino Estrada Leal",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:53:46.531584+00:00"
+      },
+      {
+        "id": "004a651c-3e09-45fb-a488-99d63c02ae61",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:54:09.182849+00:00"
+      },
+      {
+        "id": "198d8f3e-bcb0-470f-b3af-13763541aa24",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:55:15.170021+00:00"
+      },
+      {
+        "id": "b7eaf907-a756-4cb8-ae94-5b878234a2ef",
+        "user_id": "ce9ba327-a097-40c1-9513-bde32c446398",
+        "user_email": "admin@daenerys.com",
+        "user_name": "Administrador",
+        "account_type": "staff",
+        "role": "admin",
+        "event": "login",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0",
+        "ip": "177.225.76.124",
+        "created_at": "2026-12-09T02:55:41.068646+00:00"
+      }
+    ]
+  }
+}

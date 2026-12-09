@@ -1,0 +1,12 @@
+{
+	"appId": "com.daenerys.app",
+	"appName": "DAENERYS",
+	"webDir": "frontend/dist",
+	"backgroundColor": "#080A10",
+	"android": {
+		"allowMixedContent": false
+	},
+	"server": {
+		"androidScheme": "https"
+	}
+}
