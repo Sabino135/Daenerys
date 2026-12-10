@@ -111,6 +111,12 @@
   }
 
   async function delMove(m) {
+    // Los movimientos generados por una venta no se borran directo: la venta
+    // seguiría descontando stock. Se indica el camino correcto.
+    if (m.reference_id) {
+      alert(`Este movimiento fue generado por una venta.\n\nPara eliminarlo (y revertir el stock), borra la venta en la sección "Ventas" — eso quita el movimiento automáticamente.`);
+      return;
+    }
     if (!confirm(`¿Eliminar este movimiento de "${m.ingredients?.name}" por ${m.quantity}?\n\nSe revertirá su efecto en el stock.`)) return;
     try { await api(`/inventory/movements/${m.id}`, { method: 'DELETE' }); if (editingMove?.id === m.id) editingMove = null; load(); }
     catch (e) { error = e.message; }
@@ -264,9 +270,7 @@
             <td>{m.reason || '—'}</td>
             <td style="white-space:nowrap">
               <button class="secondary" style="padding:3px 8px;font-size:12px" on:click={() => editMove(m)}>Editar</button>
-              {#if !m.reference_id}
-                <button class="danger" style="padding:3px 8px;font-size:12px;margin-left:6px" on:click={() => delMove(m)}>✕</button>
-              {/if}
+              <button class="danger" style="padding:3px 8px;font-size:12px;margin-left:6px" on:click={() => delMove(m)} title={m.reference_id ? 'Movimiento de una venta' : 'Eliminar movimiento'}>✕</button>
             </td>
           </tr>
         {/each}
